@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventEase Pro &mdash; Plan, Book &amp; Organise Events</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Event<span>Ease</span> Pro</div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="#events">Events</a>
+      <a href="#services">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ai-planner.html">AI Planner</a>
+      <a href="booking.html">Booking</a>
+    </nav>
+    <div class="nav-actions" id="navAuth"></div>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="small-title">Smart Event Management</p>
+        <h1>Your Event.<br /><span>Your Way.</span></h1>
+        <p class="hero-text">
+          Pick your event, choose catering, venue, decoration and photography,
+          see the exact price instantly and book it. The organiser gets your
+          request and replies right here on the site.
+        </p>
+        <div class="hero-buttons">
+          <a href="booking.html" class="btn">Plan Your Event &rarr;</a>
+          <a href="#events" class="btn btn-outline">Explore Events</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="floating-icon">&#128141;</div>
+        <h3>Make It Memorable</h3>
+        <p>From intimate celebrations to grand weddings &mdash; venue, food, decor and photos, all in one place.</p>
+        <div class="hero-stats">
+          <div><strong id="statEvents">8</strong><small>Event Types</small></div>
+          <div><strong id="statServices">5</strong><small>Services</small></div>
+          <div><strong>&#8734;</strong><small>Possibilities</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p>Choose Your Occasion</p>
+        <h2>What are you <span>celebrating?</span></h2>
+        <div class="heading-line"></div>
+        <p class="section-sub">Every event type has its own starting budget, packages and terms &amp; conditions.</p>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <p>Everything Included</p>
+        <h2>Services &amp; <span>Prices</span></h2>
+        <div class="heading-line"></div>
+        <p class="section-sub">Catering is charged per plate. Venue, decoration, photography and entertainment are flat packages &mdash; choose by your budget. These are base rates; the final price is adjusted to the event type you pick.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p>Look &amp; Feel</p>
+        <h2>Browse by <span>Budget</span></h2>
+        <div class="heading-line"></div>
+        <p class="section-sub">Venues, decoration, catering and photography &mdash; photos grouped by budget tier.</p>
+      </div>
+      <div class="gallery-grid" id="galleryPreview"></div>
+      <div style="text-align:center;margin-top:34px">
+        <a href="gallery.html" class="btn">View Full Gallery &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-photo" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80')">
+    <div class="container">
+      <div class="section-heading">
+        <p>Simple Process</p>
+        <h2>How It <span>Works</span></h2>
+        <div class="heading-line"></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Pick your event</h3><p>Choose from weddings, birthdays, corporate events and more.</p></div>
+        <div class="step"><div class="n">2</div><h3>Add services</h3><p>Select catering menus, venue, decoration and photography.</p></div>
+        <div class="step"><div class="n">3</div><h3>See the price</h3><p>The total updates live as guests, hours and services change.</p></div>
+        <div class="step"><div class="n">4</div><h3>Book &amp; chat</h3><p>Submit your booking and talk to the organiser in the chat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI PLANNER BAND -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-strip" style="background:linear-gradient(120deg, rgba(38,12,84,.92), rgba(14,90,110,.78)), url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80') center/cover">
+        <h2>Not sure where to start? Ask the AI.</h2>
+        <p>Describe your event in plain words and get an instant plan, suggested services and a cost estimate.</p>
+        <a href="ai-planner.html" class="btn btn-gold">Try the AI Event Planner &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-strip">
+        <h2>Ready to plan something beautiful?</h2>
+        <p>Create your free citizen account and book your event in minutes.</p>
+        <a href="booking.html" class="btn btn-gold">Start Booking &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <h4>EventEase Pro</h4>
+        <p>A complete event planning and booking platform connecting citizens with professional organisers.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="booking.html">Book an Event</a></li>
+          <li><a href="login.html">Login / Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>support@eventease.in</li>
+          <li>+91 98765 43210</li>
+          <li>Mumbai, Maharashtra</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Built with Java + HTML + CSS + JavaScript.</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

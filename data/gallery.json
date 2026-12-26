@@ -1,0 +1,298 @@
+[
+  {
+    "id": "g1",
+    "title": "Community Hall Setup",
+    "category": "Venue",
+    "tier": "Silver",
+    "price": 25000,
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "hall",
+      "budget",
+      "indoor"
+    ]
+  },
+  {
+    "id": "g2",
+    "title": "Banquet Hall Standard",
+    "category": "Venue",
+    "tier": "Gold",
+    "price": 60000,
+    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "banquet",
+      "ac",
+      "indoor"
+    ]
+  },
+  {
+    "id": "g3",
+    "title": "Garden Lawn Party",
+    "category": "Venue",
+    "tier": "Gold",
+    "price": 90000,
+    "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "outdoor",
+      "lawn"
+    ]
+  },
+  {
+    "id": "g4",
+    "title": "Hotel Banquet Premium",
+    "category": "Venue",
+    "tier": "Platinum",
+    "price": 200000,
+    "image": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "hotel",
+      "luxury",
+      "5star"
+    ]
+  },
+  {
+    "id": "g5",
+    "title": "Basic Balloon Decor",
+    "category": "Decoration",
+    "tier": "Silver",
+    "price": 15000,
+    "image": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "balloons",
+      "birthday"
+    ]
+  },
+  {
+    "id": "g6",
+    "title": "Floral Stage Theme",
+    "category": "Decoration",
+    "tier": "Gold",
+    "price": 45000,
+    "image": "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "flowers",
+      "stage"
+    ]
+  },
+  {
+    "id": "g7",
+    "title": "Fresh Flower Arch",
+    "category": "Decoration",
+    "tier": "Gold",
+    "price": 50000,
+    "image": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "flowers",
+      "entrance"
+    ]
+  },
+  {
+    "id": "g8",
+    "title": "Royal Drape Setup",
+    "category": "Decoration",
+    "tier": "Platinum",
+    "price": 100000,
+    "image": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "royal",
+      "drapes",
+      "luxury"
+    ]
+  },
+  {
+    "id": "g9",
+    "title": "Veg Silver Buffet",
+    "category": "Catering",
+    "tier": "Silver",
+    "price": 450,
+    "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "veg",
+      "buffet"
+    ]
+  },
+  {
+    "id": "g10",
+    "title": "Live Food Counter",
+    "category": "Catering",
+    "tier": "Gold",
+    "price": 650,
+    "image": "https://images.unsplash.com/photo-1508997449629-303059a039c0?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "live counter",
+      "veg",
+      "nonveg"
+    ]
+  },
+  {
+    "id": "g11",
+    "title": "Premium Multi-Cuisine",
+    "category": "Catering",
+    "tier": "Platinum",
+    "price": 1200,
+    "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "multi-cuisine",
+      "premium"
+    ]
+  },
+  {
+    "id": "g12",
+    "title": "Candid Photography",
+    "category": "Photography",
+    "tier": "Silver",
+    "price": 20000,
+    "image": "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "candid",
+      "photo"
+    ]
+  },
+  {
+    "id": "g13",
+    "title": "Cinematic Coverage",
+    "category": "Photography",
+    "tier": "Platinum",
+    "price": 90000,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "video",
+      "drone",
+      "cinematic"
+    ]
+  },
+  {
+    "id": "g14",
+    "title": "Grand Wedding Mandap",
+    "category": "Wedding",
+    "tier": "Platinum",
+    "price": 1200000,
+    "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "wedding",
+      "mandap"
+    ]
+  },
+  {
+    "id": "g15",
+    "title": "Intimate Wedding",
+    "category": "Wedding",
+    "tier": "Silver",
+    "price": 250000,
+    "image": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "wedding",
+      "small"
+    ]
+  },
+  {
+    "id": "g16",
+    "title": "Themed Birthday",
+    "category": "Birthday",
+    "tier": "Gold",
+    "price": 60000,
+    "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "birthday",
+      "theme"
+    ]
+  },
+  {
+    "id": "g17",
+    "title": "Kids Birthday Party",
+    "category": "Birthday",
+    "tier": "Silver",
+    "price": 25000,
+    "image": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "birthday",
+      "kids"
+    ]
+  },
+  {
+    "id": "g18",
+    "title": "Corporate Conference",
+    "category": "Corporate",
+    "tier": "Gold",
+    "price": 250000,
+    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "conference",
+      "corporate"
+    ]
+  },
+  {
+    "id": "g19",
+    "title": "Award Night Stage",
+    "category": "Corporate",
+    "tier": "Platinum",
+    "price": 700000,
+    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "awards",
+      "stage",
+      "corporate"
+    ]
+  },
+  {
+    "id": "g20",
+    "title": "Concert Stage & Lights",
+    "category": "Concert",
+    "tier": "Gold",
+    "price": 350000,
+    "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "concert",
+      "lights",
+      "sound"
+    ]
+  },
+  {
+    "id": "g21",
+    "title": "College Fest Crowd",
+    "category": "Concert",
+    "tier": "Platinum",
+    "price": 900000,
+    "image": "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "fest",
+      "crowd"
+    ]
+  },
+  {
+    "id": "g22",
+    "title": "Anniversary Dinner",
+    "category": "Wedding",
+    "tier": "Gold",
+    "price": 100000,
+    "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "anniversary",
+      "romantic"
+    ]
+  },
+  {
+    "id": "g23",
+    "title": "Baby Shower Pastel Decor",
+    "category": "Decoration",
+    "tier": "Gold",
+    "price": 75000,
+    "image": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "baby shower",
+      "pastel"
+    ]
+  },
+  {
+    "id": "g24",
+    "title": "Party Hall Celebration",
+    "category": "Venue",
+    "tier": "Gold",
+    "price": 60000,
+    "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    "tags": [
+      "party",
+      "celebration"
+    ]
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "v01",
+    "name": "Sunrise Community Hall",
+    "area": "Dadar",
+    "city": "Mumbai",
+    "capacity": 80,
+    "tier": "Silver",
+    "basePrice": 25000,
+    "decorFactor": 0.95,
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v02",
+    "name": "Green View Banquet",
+    "area": "Chembur",
+    "city": "Mumbai",
+    "capacity": 150,
+    "tier": "Silver",
+    "basePrice": 40000,
+    "decorFactor": 1.0,
+    "image": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v03",
+    "name": "Borivali Party Hall",
+    "area": "Borivali",
+    "city": "Mumbai",
+    "capacity": 120,
+    "tier": "Silver",
+    "basePrice": 35000,
+    "decorFactor": 0.98,
+    "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v04",
+    "name": "Goregaon Celebration Hub",
+    "area": "Goregaon",
+    "city": "Mumbai",
+    "capacity": 160,
+    "tier": "Silver",
+    "basePrice": 48000,
+    "decorFactor": 1.02,
+    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v05",
+    "name": "Thane Cultural Hall",
+    "area": "Thane",
+    "city": "Thane",
+    "capacity": 180,
+    "tier": "Silver",
+    "basePrice": 45000,
+    "decorFactor": 1.0,
+    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v06",
+    "name": "Sea Breeze Hall",
+    "area": "Juhu",
+    "city": "Mumbai",
+    "capacity": 200,
+    "tier": "Gold",
+    "basePrice": 80000,
+    "decorFactor": 1.18,
+    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v07",
+    "name": "Malad Banquet",
+    "area": "Malad",
+    "city": "Mumbai",
+    "capacity": 220,
+    "tier": "Gold",
+    "basePrice": 65000,
+    "decorFactor": 1.12,
+    "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v08",
+    "name": "Royal Garden Lawn",
+    "area": "Andheri West",
+    "city": "Mumbai",
+    "capacity": 250,
+    "tier": "Gold",
+    "basePrice": 70000,
+    "decorFactor": 1.15,
+    "image": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v09",
+    "name": "Grand Palace Banquet",
+    "area": "Bandra",
+    "city": "Mumbai",
+    "capacity": 350,
+    "tier": "Gold",
+    "basePrice": 95000,
+    "decorFactor": 1.2,
+    "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v10",
+    "name": "Lakeview Convention",
+    "area": "Powai",
+    "city": "Mumbai",
+    "capacity": 400,
+    "tier": "Gold",
+    "basePrice": 110000,
+    "decorFactor": 1.25,
+    "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v11",
+    "name": "Marina Terrace",
+    "area": "Worli",
+    "city": "Mumbai",
+    "capacity": 280,
+    "tier": "Platinum",
+    "basePrice": 165000,
+    "decorFactor": 1.32,
+    "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v12",
+    "name": "Hotel Emerald Banquet",
+    "area": "Lower Parel",
+    "city": "Mumbai",
+    "capacity": 300,
+    "tier": "Platinum",
+    "basePrice": 180000,
+    "decorFactor": 1.35,
+    "image": "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v13",
+    "name": "The Imperial Ballroom",
+    "area": "Bandra",
+    "city": "Mumbai",
+    "capacity": 500,
+    "tier": "Platinum",
+    "basePrice": 260000,
+    "decorFactor": 1.5,
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "v14",
+    "name": "Vashi Expo Centre",
+    "area": "Vashi",
+    "city": "Navi Mumbai",
+    "capacity": 800,
+    "tier": "Platinum",
+    "basePrice": 320000,
+    "decorFactor": 1.6,
+    "image": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80"
+  }
+]

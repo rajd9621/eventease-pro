@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy this file to ai-config.json and add your own key. Never commit the real key.",
+  "provider": "gemini",
+  "apiKey": "PASTE-YOUR-API-KEY-HERE",
+  "model": "gemini-2.0-flash"
+}

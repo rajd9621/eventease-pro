@@ -1,0 +1,9 @@
+out/
+*.class
+.vscode/
+.idea/
+
+# Local AI configuration - NEVER commit your API key
+data/ai-config.json
+data/uploads/
+data/tokens.json

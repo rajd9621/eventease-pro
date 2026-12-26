@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Event &mdash; EventEase Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Event<span>Ease</span> Pro</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#services">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ai-planner.html">AI Planner</a>
+      <a href="booking.html" class="active">Booking</a>
+    </nav>
+    <div class="nav-actions" id="navAuth"></div>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Booking</p>
+      <h2>Plan &amp; <span>Book Your Event</span></h2>
+      <p class="section-sub">Fill in the details, customise everything and watch the price update live.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px">
+    <div class="container">
+      <div class="alert" id="bookAlert"></div>
+
+      <div class="book-layout" id="bookLayout">
+        <div class="book-form">
+
+          <!-- 1. Event -->
+          <div class="card">
+            <h3 class="card-title">1. Choose Your Event</h3>
+            <div class="field">
+              <label>Event Type <span class="req">*</span></label>
+              <select id="eventSelect"></select>
+              <span class="hint">Planning something not in the list? Pick <b>Other / Custom Event</b> and describe it below.</span>
+            </div>
+            <div id="customEventWrap" style="display:none;margin-top:16px">
+              <div class="field" style="margin-bottom:14px">
+                <label>What kind of event do you want to plan? <span class="req">*</span></label>
+                <input id="customEventName" placeholder="e.g. Sangeet Night, Naming Ceremony, Reunion Party..." />
+              </div>
+              <div class="field">
+                <label>Tell us more about it</label>
+                <textarea id="customEventDescription" rows="2" placeholder="Describe your idea so the organiser can plan it for you"></textarea>
+              </div>
+            </div>
+            <div id="eventInfo" style="margin-top:16px"></div>
+          </div>
+
+          <!-- 2. Details -->
+          <div class="card">
+            <h3 class="card-title">2. Your Details</h3>
+            <div class="form-grid">
+              <div class="field"><label>Full Name <span class="req">*</span></label><input id="fName" placeholder="Your name" /></div>
+              <div class="field"><label>Phone Number <span class="req">*</span></label><input id="fPhone" type="tel" placeholder="10-digit mobile" /></div>
+              <div class="field"><label>Gmail / Email <span class="req">*</span></label><input id="fEmail" type="email" placeholder="you@gmail.com" /></div>
+              <div class="field"><label>Hosting area / address <span class="req">*</span></label><input id="fLocation" placeholder="e.g. Andheri West, Mumbai" /></div>
+            </div>
+          </div>
+
+          <!-- 3. Date & time -->
+          <div class="card">
+            <h3 class="card-title">3. Date, Time &amp; Guests</h3>
+            <div class="form-grid">
+              <div class="field"><label>Event Date <span class="req">*</span></label><input id="fDate" type="date" /></div>
+              <div class="field"><label>Start Time <span class="req">*</span></label><input id="fStart" type="time" value="18:00" /></div>
+              <div class="field"><label>End Time <span class="req">*</span></label><input id="fEnd" type="time" value="23:00" /></div>
+              <div class="field"><label>Number of Guests <span class="req">*</span></label><input id="fGuests" type="number" min="1" value="150" /></div>
+            </div>
+            <p class="hint" id="timeNote" style="margin-top:10px"></p>
+          </div>
+
+          <!-- 4. Venue arrangement -->
+          <div class="card">
+            <h3 class="card-title">4. Venue Arrangement</h3>
+            <p class="hint" style="margin-bottom:14px">Tell us about the place so we know what to arrange.</p>
+            <div class="choice-row" id="venueChoice">
+              <label class="choice"><input type="radio" name="venueArrangement" value="own" /><span><b>I have my own place</b><small>No venue charge</small></span></label>
+              <label class="choice"><input type="radio" name="venueArrangement" value="home" checked /><span><b>Decorate my home / place</b><small>We come and decorate your home</small></span></label>
+              <label class="choice"><input type="radio" name="venueArrangement" value="arrange" /><span><b>Please arrange a venue for me</b><small>Pick from venues near you below</small></span></label>
+            </div>
+          </div>
+
+          <!-- 5. Venue finder -->
+          <div class="card" id="venueCard" style="display:none">
+            <h3 class="card-title">5. Choose a Venue Near You</h3>
+            <p class="hint" style="margin-bottom:12px">
+              We list venues that can host your guest count, with those closest to your area shown first.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+              <div class="field" style="flex:1;min-width:200px">
+                <label>Search area</label>
+                <input id="venueArea" placeholder="e.g. Andheri, Bandra, Thane" />
+              </div>
+              <button class="btn btn-sm" id="findVenues">Find available venues</button>
+            </div>
+            <div id="venueResults" style="margin-top:16px"></div>
+          </div>
+
+          <!-- 6. Services -->
+          <div class="card">
+            <h3 class="card-title">6. Services</h3>
+            <p class="hint" style="margin-bottom:16px">
+              Tick the services you want. Prices are already adjusted for the event type and your guest count.
+            </p>
+            <div id="servicesWrap" class="services-wrap"></div>
+          </div>
+
+          <!-- 7. Theme -->
+          <div class="card" id="themeCard" style="display:none">
+            <h3 class="card-title">7. Decoration Theme</h3>
+            <p class="hint" style="margin-bottom:14px">
+              Pick a theme to see how it looks. Don't like any? Choose <b>Custom (upload your own)</b>.
+            </p>
+            <div class="field">
+              <label>Theme</label>
+              <select id="themeSelect"></select>
+            </div>
+            <div id="themePreviewBox" style="margin-top:14px"></div>
+            <div id="customThemeWrap" style="display:none;margin-top:16px">
+              <div class="field" style="margin-bottom:14px">
+                <label>Describe your theme</label>
+                <textarea id="themeDesc" rows="2" placeholder="e.g. Peacock blue and gold with fairy lights"></textarea>
+              </div>
+              <div class="field">
+                <label>Upload a reference image (optional)</label>
+                <input id="themeFile" type="file" accept="image/*" />
+                <span class="hint">Max 5 MB. Our event management team will recreate this look.</span>
+              </div>
+              <div id="themePreview" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <!-- 8. Payment -->
+          <div class="card">
+            <h3 class="card-title">8. Payment Details</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label>Payment Method <span class="req">*</span></label>
+                <select id="fPayMethod">
+                  <option value="UPI">UPI</option>
+                  <option value="Card">Credit / Debit Card</option>
+                  <option value="NetBanking">Net Banking</option>
+                  <option value="Cash">Cash on confirmation</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Transaction / Reference No.</label>
+                <input id="fPayRef" placeholder="e.g. UPI reference number" />
+              </div>
+              <div class="field full">
+                <label>Amount Paying Now (advance)</label>
+                <input id="fPayAdvance" type="number" min="0" placeholder="Auto-filled from summary" />
+                <span class="hint" id="advanceHint"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Notes -->
+          <div class="card">
+            <h3 class="card-title">9. Anything Else?</h3>
+            <div class="field" style="margin-bottom:14px">
+              <label>Special requests</label>
+              <textarea id="fNotes" rows="2" placeholder="Parking, timing, dietary needs, accessibility..."></textarea>
+            </div>
+            <div class="field">
+              <label>Feedback / tell us anything else</label>
+              <textarea id="fFeedback" rows="2" placeholder="If you need something different, write it here and we will sort it out."></textarea>
+            </div>
+          </div>
+
+          <!-- 10. T&C -->
+          <div class="card">
+            <h3 class="card-title">10. Terms &amp; Conditions</h3>
+            <ul class="terms-box" id="termsBox"></ul>
+            <div class="check-row">
+              <input type="checkbox" id="fAccept" />
+              <label for="fAccept">I have read and accept the terms &amp; conditions above. I understand that the price increases with more guests, extended hours and higher-tier services.</label>
+            </div>
+          </div>
+
+          <button class="btn btn-lg" id="submitBtn">Confirm Booking &rarr;</button>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary card">
+          <h3>Price Summary</h3>
+          <p class="hint" style="margin-bottom:12px">Updates automatically as you change details.</p>
+          <div id="summaryLines"><p class="empty">Choose an event and services to see the price.</p></div>
+          <div id="summaryTotals"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-bg" id="successModal">
+    <div class="modal" style="text-align:center">
+      <div style="font-size:3rem">&#127881;</div>
+      <h3>Booking Confirmed!</h3>
+      <p id="successMsg" style="color:var(--muted);margin:10px 0 20px"></p>
+      <div id="successDetails" style="text-align:left"></div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="successPdfBtn">&#11015; Download Event PDF</button>
+        <a href="dashboard.html" class="btn">Go to My Bookings</a>
+        <a href="index.html" class="btn btn-ghost">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>EventEase Pro</h4><p>A complete event planning and booking platform connecting citizens with professional organisers.</p></div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html#events">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Book an Event</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Mumbai, Maharashtra</li></ul></div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Built with Java + HTML + CSS + JavaScript.</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

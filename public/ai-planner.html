@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Event Planner &mdash; EventEase Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Event<span>Ease</span> Pro</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#services">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ai-planner.html" class="active">AI Planner</a>
+      <a href="booking.html">Booking</a>
+    </nav>
+    <div class="nav-actions" id="navAuth"></div>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">AI Event Planner</p>
+      <h2>Describe it. <span>Let AI plan it.</span></h2>
+      <p class="section-sub">Tell us about your event in plain words and our AI will pick the event type, services, theme and give you an instant cost estimate.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+
+      <div class="ai-status" id="aiStatus"></div>
+      <div class="alert" id="aiAlert"></div>
+
+      <div class="card" style="margin-bottom:24px">
+        <h3 class="card-title">Tell us what you are planning</h3>
+        <div class="field" style="margin-bottom:14px">
+          <textarea id="aiPrompt" rows="3" placeholder="e.g. I want a wedding for about 250 guests in December, good food and nice decoration, budget is around 6 lakh"></textarea>
+        </div>
+        <div class="form-grid" style="margin-bottom:16px">
+          <div class="field"><label>Guests (optional)</label><input id="aiGuests" type="number" min="1" placeholder="e.g. 250" /></div>
+          <div class="field"><label>Budget (optional)</label><input id="aiBudget" placeholder="e.g. Rs. 6,00,000" /></div>
+        </div>
+        <div class="ai-examples">
+          <span class="hint">Try:</span>
+          <button class="chip ai-eg">Birthday party for 40 kids at home</button>
+          <button class="chip ai-eg">Corporate conference for 150 delegates</button>
+          <button class="chip ai-eg">Small engagement with good catering</button>
+        </div>
+        <button class="btn btn-lg" id="aiGenerate" style="margin-top:16px">&#10024; Generate My Plan</button>
+      </div>
+
+      <div id="aiResult"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>EventEase Pro</h4><p>A complete event planning and booking platform connecting citizens with professional organisers.</p></div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html#events">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Book an Event</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Mumbai, Maharashtra</li></ul></div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Built with Java + HTML + CSS + JavaScript.</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings &mdash; EventEase Pro</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Event<span>Ease</span> Pro</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#events">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ai-planner.html">AI Planner</a>
+      <a href="booking.html">New Booking</a>
+      <a href="dashboard.html" class="active">My Bookings</a>
+    </nav>
+    <div class="nav-actions" id="navAuth"></div>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+  </header>
+
+  <section class="section" style="padding-top:44px">
+    <div class="container">
+      <h2 id="greeting" style="margin-bottom:6px">My Bookings</h2>
+      <p class="section-sub" style="margin-bottom:26px">Track your event bookings and chat directly with the organiser.</p>
+
+      <div class="alert" id="dashAlert"></div>
+      <div id="bookingList"></div>
+    </div>
+  </section>
+
+  <!-- DETAIL + CHAT MODAL -->
+  <div class="modal-bg" id="detailModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="dmTitle" style="margin-bottom:4px">Booking</h3>
+          <span class="hint" id="dmSubtitle"></span>
+        </div>
+        <button class="modal-close" onclick="closeModal()" title="Close">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="dmTabDetailsBtn" onclick="switchModalTab('details')">
+          &#128203; Booking Details
+        </button>
+        <button class="modal-tab" id="dmTabChatBtn" onclick="switchModalTab('chat')">
+          &#128172; Chat with Organiser <span id="dmChatBadge" class="tab-badge" style="display:none">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: DETAILS -->
+      <div id="dmTabDetails" class="modal-tab-content active">
+        <div id="dmDetails"></div>
+      </div>
+
+      <!-- TAB 2: CHAT -->
+      <div id="dmTabChat" class="modal-tab-content">
+        <div class="chat">
+          <div class="chat-head" id="dmChatHead">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <span style="display:inline-block;width:9px;height:9px;background:#22c55e;border-radius:50%;margin-right:6px"></span>
+                <span id="dmChatHeadTitle">Organiser</span>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="switchModalTab('details')" style="padding:4px 10px;font-size:0.8rem">
+                &#128203; View Details
+              </button>
+            </div>
+          </div>
+          <div class="chat-body" id="dmChatBody"></div>
+          <div class="chat-input">
+            <input id="dmChatInput" placeholder="Type your message... (Press Enter to send)" autocomplete="off" />
+            <button class="btn btn-sm" id="dmChatSend">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><h4>EventEase Pro</h4><p>Plan, book and organise events with ease.</p></div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="booking.html">New Booking</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Mumbai, Maharashtra</li></ul></div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro.</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
