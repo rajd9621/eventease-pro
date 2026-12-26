@@ -25,10 +25,22 @@
   <section class="section" style="padding-top:44px">
     <div class="container">
       <h2 id="greeting" style="margin-bottom:6px">My Bookings</h2>
-      <p class="section-sub" style="margin-bottom:26px">Track your event bookings and chat directly with the organiser.</p>
+      <p class="section-sub" style="margin-bottom:26px">Track your event bookings, pay via organiser QR after confirmation, attach your payment screenshot, and chat with the organiser.</p>
 
       <div class="alert" id="dashAlert"></div>
       <div id="bookingList"></div>
+
+      <!-- MY VENUE AVAILABILITY QUERIES -->
+      <div style="margin-top:44px" id="myQueriesSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <h3>My Venue Availability Queries</h3>
+            <p class="hint">Pre-booking inquiries for Mumbai, Thane &amp; Palghar locations.</p>
+          </div>
+          <a href="booking.html#availabilityQueryCard" class="btn btn-sm btn-ghost">+ Ask New Query</a>
+        </div>
+        <div id="myQueriesList"></div>
+      </div>
     </div>
   </section>
 
@@ -45,7 +57,7 @@
 
       <div class="modal-tabs">
         <button class="modal-tab active" id="dmTabDetailsBtn" onclick="switchModalTab('details')">
-          &#128203; Booking Details
+          &#128203; Details &amp; Payment
         </button>
         <button class="modal-tab" id="dmTabChatBtn" onclick="switchModalTab('chat')">
           &#128172; Chat with Organiser <span id="dmChatBadge" class="tab-badge" style="display:none">0</span>
@@ -88,9 +100,9 @@
         <li><a href="booking.html">New Booking</a></li>
         <li><a href="gallery.html">Gallery</a></li>
       </ul></div>
-      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Mumbai, Maharashtra</li></ul></div>
+      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Serving Mumbai, Thane &amp; Palghar</li></ul></div>
     </div>
-    <div class="foot-bottom">&copy; 2026 EventEase Pro.</div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Serving Mumbai, Thane &amp; Palghar.</div>
   </footer>
 
   <script src="js/api.js"></script>

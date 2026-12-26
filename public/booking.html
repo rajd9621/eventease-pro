@@ -24,14 +24,65 @@
 
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">Booking</p>
+      <p class="eyebrow">Booking &bull; Mumbai, Thane &amp; Palghar</p>
       <h2>Plan &amp; <span>Book Your Event</span></h2>
-      <p class="section-sub">Fill in the details, customise everything and watch the price update live.</p>
+      <p class="section-sub">Check nearby venue availability before booking, customise services live, and pay only after the organiser confirms.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:34px">
     <div class="container">
+
+      <!-- PRE-BOOKING VENUE AVAILABILITY QUERY (GUEST OR LOGGED-IN) -->
+      <div class="card" id="availabilityQueryCard" style="margin-bottom:28px;border:1.5px solid #dfd3fb;background:#faf8ff">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h3 class="card-title" style="margin-bottom:4px">Ask About Venue Availability First (No Login Needed)</h3>
+            <p class="hint">Check whether a venue near you or a location you suggest is available in Mumbai, Thane, or Palghar before submitting your booking.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="toggleQueryFormBtn">Hide Form</button>
+        </div>
+
+        <div id="queryAlert" class="alert"></div>
+
+        <div id="queryFormWrap">
+          <div class="form-grid">
+            <div class="field"><label>Your Name <span class="req">*</span></label><input id="qName" placeholder="Full name" /></div>
+            <div class="field"><label>Email <span class="req">*</span></label><input id="qEmail" type="email" placeholder="you@example.com" /></div>
+            <div class="field"><label>Phone</label><input id="qPhone" type="tel" placeholder="10-digit mobile" /></div>
+            <div class="field">
+              <label>District <span class="req">*</span></label>
+              <select id="qDistrict">
+                <option value="Mumbai">Mumbai</option>
+                <option value="Thane">Thane</option>
+                <option value="Palghar">Palghar</option>
+              </select>
+            </div>
+            <div class="field"><label>Area / Locality <span class="req">*</span></label><input id="qArea" placeholder="e.g. Andheri West, Thane West, Vasai" /></div>
+            <div class="field"><label>Suggested Venue (optional)</label><input id="qSuggestedVenue" placeholder="Specific hall/lawn name if any" /></div>
+            <div class="field"><label>Event Date <span class="req">*</span></label><input id="qDate" type="date" /></div>
+            <div class="field"><label>Expected Guests <span class="req">*</span></label><input id="qGuests" type="number" min="1" value="150" /></div>
+            <div class="field full"><label>Your Question / Notes</label><textarea id="qMessage" rows="2" placeholder="Ask about parking, nearby venues, outdoor lawn availability, timing..."></textarea></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="btn" id="submitQueryBtn">Send Availability Query</button>
+            <div id="querySubmittedRef" class="hint"></div>
+          </div>
+
+          <!-- CHECK EXISTING QUERY REPLY -->
+          <div class="query-card" style="margin-top:18px;background:#fff">
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+              <div class="field" style="flex:1;min-width:220px">
+                <label>Already sent a query? Check organiser reply</label>
+                <input id="qLookupCode" placeholder="Enter Query ID (e.g. Q123456789)" />
+              </div>
+              <button type="button" class="btn btn-sm btn-gold" id="lookupQueryBtn">Check Reply</button>
+            </div>
+            <div id="qLookupResult" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="alert" id="bookAlert"></div>
 
       <div class="book-layout" id="bookLayout">
@@ -60,12 +111,25 @@
 
           <!-- 2. Details -->
           <div class="card">
-            <h3 class="card-title">2. Your Details</h3>
+            <h3 class="card-title">2. Your Details &amp; Location</h3>
             <div class="form-grid">
               <div class="field"><label>Full Name <span class="req">*</span></label><input id="fName" placeholder="Your name" /></div>
               <div class="field"><label>Phone Number <span class="req">*</span></label><input id="fPhone" type="tel" placeholder="10-digit mobile" /></div>
-              <div class="field"><label>Gmail / Email <span class="req">*</span></label><input id="fEmail" type="email" placeholder="you@gmail.com" /></div>
-              <div class="field"><label>Hosting area / address <span class="req">*</span></label><input id="fLocation" placeholder="e.g. Andheri West, Mumbai" /></div>
+              <div class="field"><label>Email <span class="req">*</span></label><input id="fEmail" type="email" placeholder="you@example.com" /></div>
+              <div class="field">
+                <label>District <span class="req">*</span></label>
+                <select id="fDistrict">
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Thane">Thane</option>
+                  <option value="Palghar">Palghar</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Hosting Area / Address (Mumbai, Thane &amp; Palghar only) <span class="req">*</span></label>
+                <input id="fLocation" placeholder="e.g. Andheri West, Bandra, Thane West, Kalyan, Vasai, Virar, Palghar" list="areaSuggestions" />
+                <datalist id="areaSuggestions"></datalist>
+                <span class="hint">We currently serve Mumbai, Thane, and Palghar districts only.</span>
+              </div>
             </div>
           </div>
 
@@ -88,22 +152,40 @@
             <div class="choice-row" id="venueChoice">
               <label class="choice"><input type="radio" name="venueArrangement" value="own" /><span><b>I have my own place</b><small>No venue charge</small></span></label>
               <label class="choice"><input type="radio" name="venueArrangement" value="home" checked /><span><b>Decorate my home / place</b><small>We come and decorate your home</small></span></label>
-              <label class="choice"><input type="radio" name="venueArrangement" value="arrange" /><span><b>Please arrange a venue for me</b><small>Pick from venues near you below</small></span></label>
+              <label class="choice"><input type="radio" name="venueArrangement" value="arrange" /><span><b>Please arrange a venue for me</b><small>Pick from Mumbai, Thane &amp; Palghar venues</small></span></label>
             </div>
           </div>
 
           <!-- 5. Venue finder -->
           <div class="card" id="venueCard" style="display:none">
-            <h3 class="card-title">5. Choose a Venue Near You</h3>
+            <h3 class="card-title">5. Choose a Venue (Mumbai, Thane &amp; Palghar)</h3>
             <p class="hint" style="margin-bottom:12px">
-              We list venues that can host your guest count, with those closest to your area shown first.
+              Search venues that fit your guest count across Mumbai, Thane, and Palghar.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-              <div class="field" style="flex:1;min-width:200px">
-                <label>Search area</label>
-                <input id="venueArea" placeholder="e.g. Andheri, Bandra, Thane" />
+              <div class="field" style="min-width:140px">
+                <label>District</label>
+                <select id="venueDistrict">
+                  <option value="">All 3 Districts</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Thane">Thane</option>
+                  <option value="Palghar">Palghar</option>
+                </select>
               </div>
-              <button class="btn btn-sm" id="findVenues">Find available venues</button>
+              <div class="field" style="min-width:130px">
+                <label>Budget Tier</label>
+                <select id="venueTier">
+                  <option value="all">All Tiers</option>
+                  <option value="silver">Silver</option>
+                  <option value="gold">Gold</option>
+                  <option value="platinum">Platinum</option>
+                </select>
+              </div>
+              <div class="field" style="flex:1;min-width:180px">
+                <label>Search Area / Name</label>
+                <input id="venueArea" placeholder="e.g. Bandra, Thane West, Virar, Boisar" list="areaSuggestions" />
+              </div>
+              <button type="button" class="btn btn-sm" id="findVenues">Find Venues</button>
             </div>
             <div id="venueResults" style="margin-top:16px"></div>
           </div>
@@ -136,35 +218,19 @@
               <div class="field">
                 <label>Upload a reference image (optional)</label>
                 <input id="themeFile" type="file" accept="image/*" />
-                <span class="hint">Max 5 MB. Our event management team will recreate this look.</span>
+                <span class="hint">Max 5 MB (PNG, JPG, WEBP, GIF). Login required to upload.</span>
               </div>
               <div id="themePreview" style="margin-top:12px"></div>
             </div>
           </div>
 
-          <!-- 8. Payment -->
-          <div class="card">
-            <h3 class="card-title">8. Payment Details</h3>
-            <div class="form-grid">
-              <div class="field">
-                <label>Payment Method <span class="req">*</span></label>
-                <select id="fPayMethod">
-                  <option value="UPI">UPI</option>
-                  <option value="Card">Credit / Debit Card</option>
-                  <option value="NetBanking">Net Banking</option>
-                  <option value="Cash">Cash on confirmation</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Transaction / Reference No.</label>
-                <input id="fPayRef" placeholder="e.g. UPI reference number" />
-              </div>
-              <div class="field full">
-                <label>Amount Paying Now (advance)</label>
-                <input id="fPayAdvance" type="number" min="0" placeholder="Auto-filled from summary" />
-                <span class="hint" id="advanceHint"></span>
-              </div>
-            </div>
+          <!-- 8. Payment after confirmation -->
+          <div class="card" style="background:#f9f7ff;border:1.5px solid #dfd3fb">
+            <h3 class="card-title">8. Payment (After Organiser Confirmation)</h3>
+            <p style="font-size:0.92rem;color:#3d3556;line-height:1.55">
+              <b>No upfront payment is required right now.</b> Submit your booking request first. Once our organiser confirms your date and venue, go to <b>My Bookings</b> to scan the organiser's official payment QR code, enter your transaction reference ID, and attach your payment screenshot for verification.
+            </p>
+            <div class="hint" id="advanceHint" style="margin-top:10px"></div>
           </div>
 
           <!-- 9. Notes -->
@@ -186,11 +252,11 @@
             <ul class="terms-box" id="termsBox"></ul>
             <div class="check-row">
               <input type="checkbox" id="fAccept" />
-              <label for="fAccept">I have read and accept the terms &amp; conditions above. I understand that the price increases with more guests, extended hours and higher-tier services.</label>
+              <label for="fAccept">I have read and accept the terms &amp; conditions above. I understand that the price increases with more guests, extended hours and higher-tier services, and that payment is made after organiser confirmation.</label>
             </div>
           </div>
 
-          <button class="btn btn-lg" id="submitBtn">Confirm Booking &rarr;</button>
+          <button class="btn btn-lg" id="submitBtn">Submit Booking Request &rarr;</button>
         </div>
 
         <!-- SUMMARY -->
@@ -207,7 +273,7 @@
   <div class="modal-bg" id="successModal">
     <div class="modal" style="text-align:center">
       <div style="font-size:3rem">&#127881;</div>
-      <h3>Booking Confirmed!</h3>
+      <h3>Booking Request Submitted!</h3>
       <p id="successMsg" style="color:var(--muted);margin:10px 0 20px"></p>
       <div id="successDetails" style="text-align:left"></div>
       <div class="modal-actions">
@@ -226,9 +292,9 @@
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="booking.html">Book an Event</a></li>
       </ul></div>
-      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Mumbai, Maharashtra</li></ul></div>
+      <div><h4>Contact</h4><ul><li>support@eventease.in</li><li>+91 98765 43210</li><li>Serving Mumbai, Thane &amp; Palghar</li></ul></div>
     </div>
-    <div class="foot-bottom">&copy; 2026 EventEase Pro. Built with Java + HTML + CSS + JavaScript.</div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Serving Mumbai, Thane &amp; Palghar.</div>
   </footer>
 
   <script src="js/api.js"></script>

@@ -1,0 +1,7 @@
+{
+  "name": "EventEase Pro",
+  "description": "Smart event planning, venue availability queries across Mumbai, Thane & Palghar, QR payments, OTP-verified accounts, and AI event planner.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

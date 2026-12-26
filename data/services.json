@@ -3,7 +3,7 @@
     "id": "catering",
     "name": "Catering",
     "icon": "🍽️",
-    "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/catering_buffet.jpg",
     "unit": "per plate",
     "editable": true,
     "description": "Multi-cuisine catering charged per plate. Choose a veg or non-veg menu - you can customise every course at booking.",
@@ -310,7 +310,7 @@
     "id": "venue",
     "name": "Venue",
     "icon": "🏩",
-    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/banquet_hall.jpg",
     "unit": "flat package",
     "description": "Banquet halls, lawns and hotels priced as flat packages. Prices are adjusted to the event type you choose.",
     "options": [
@@ -379,48 +379,48 @@
     "id": "decoration",
     "name": "Decoration",
     "icon": "🌺",
-    "image": "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/floral_decor.jpg",
     "unit": "flat package",
     "description": "Choose a decoration package and a theme. Don't like our themes? Upload your own and our team will create it.",
     "themes": [
       {
         "name": "Floral Elegance",
-        "image": "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/floral_decor.jpg",
         "desc": "Fresh flowers, soft pastels and a romantic stage."
       },
       {
         "name": "Royal Indian",
-        "image": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/royal_decor.jpg",
         "desc": "Rich drapes, gold accents and a grand mandap feel."
       },
       {
         "name": "Traditional Marigold",
-        "image": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/wedding_mandap.jpg",
         "desc": "Marigold garlands, warm colours and festive charm."
       },
       {
         "name": "Rustic Boho",
-        "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/garden_lawn.jpg",
         "desc": "Earthy tones, fairy lights and relaxed open-air styling."
       },
       {
         "name": "Modern Minimal",
-        "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/community_hall.jpg",
         "desc": "Clean lines, neutral palette and elegant simplicity."
       },
       {
         "name": "Bollywood Glam",
-        "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/banquet_hall.jpg",
         "desc": "Bold colours, mirrors, sequins and dramatic lighting."
       },
       {
         "name": "Pastel Dream",
-        "image": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/baby_shower.jpg",
         "desc": "Soft pinks and blues, balloons and dreamy backdrops."
       },
       {
         "name": "Fairy Lights and Candles",
-        "image": "https://images.unsplash.com/photo-1470753937643-efeb931202a9?auto=format&fit=crop&w=900&q=80",
+        "image": "/images/garden_lawn.jpg",
         "desc": "Warm fairy lights, candles and an intimate evening glow."
       },
       {
@@ -491,7 +491,7 @@
     "id": "photography",
     "name": "Photography & Video",
     "icon": "📸",
-    "image": "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/photography_crew.jpg",
     "unit": "flat package",
     "description": "Candid photography, cinematic video and drone coverage.",
     "options": [
@@ -556,7 +556,7 @@
     "id": "entertainment",
     "name": "Entertainment, DJ & Lighting",
     "icon": "🎶",
-    "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/concert_dj.jpg",
     "unit": "flat package",
     "description": "DJ, lighting, live bands and anchors to keep the crowd going.",
     "options": [

@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "role": { "type": "string", "enum": ["citizen", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt"]
+    },
+    "VenueQuery": {
+      "title": "VenueQuery",
+      "description": "Pre-booking location availability query strictly within Mumbai, Thane, or Palghar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "district": { "type": "string", "enum": ["Mumbai", "Thane", "Palghar"] },
+        "area": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "suggestedVenue": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "eventDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "guests": { "type": "number" },
+        "message": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Available", "Unavailable"] },
+        "adminReply": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "district", "area", "eventDate", "guests", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Event booking with post-confirmation QR payment submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "eventName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "guests": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["Awaiting Confirmation", "Pending Verification", "Paid", "Rejected"] },
+        "paymentReference": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "paymentScreenshotUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "phone", "eventId", "eventName", "location", "date", "guests", "total", "status", "paymentStatus", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Booking chat message under /bookings/{bookingId}/messages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "from": { "type": "string", "enum": ["user", "admin", "system"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "from", "text", "createdAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-managed QR code and UPI details shown to users after booking confirmation.",
+      "type": "object",
+      "properties": {
+        "qrImageUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "upiId": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "payeeName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["upiId", "payeeName", "updatedAt"]
+    },
+    "Venue": {
+      "title": "Venue",
+      "description": "Event venue located strictly in Mumbai, Thane, or Palghar.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "district": { "type": "string", "enum": ["Mumbai", "Thane", "Palghar"] },
+        "capacity": { "type": "number" },
+        "tier": { "type": "string", "enum": ["Silver", "Gold", "Platinum"] },
+        "basePrice": { "type": "number" },
+        "decorFactor": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "required": ["name", "area", "city", "district", "capacity", "tier", "basePrice", "image"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Lookup collection identifying elevated organiser admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles (PII restricted to owner or admin)."
+    },
+    "/venueQueries/{queryId}": {
+      "schema": { "$ref": "#/entities/VenueQuery" },
+      "description": "Pre-booking availability queries across Mumbai, Thane, and Palghar."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer event bookings and QR payment confirmation state."
+    },
+    "/bookings/{bookingId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages scoped strictly to booking owner and admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Admin-managed payment QR configuration (public read, admin write)."
+    },
+    "/venues/{venueId}": {
+      "schema": { "$ref": "#/entities/Venue" },
+      "description": "Public catalogue of Mumbai, Thane, and Palghar venues."
+    }
+  }
+}

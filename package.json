@@ -1,0 +1,21 @@
+{
+  "name": "eventease-pro",
+  "version": "1.0.0",
+  "description": "EventEase Pro — Plan, Book & Organise Events",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check lib/store.js && node --check lib/pricing.js && node --check lib/ai.js && node --check lib/pdf.js && node --check lib/mailer.js",
+    "lint": "node --check server.js && node --check lib/store.js && node --check lib/pricing.js && node --check lib/ai.js && node --check lib/pdf.js && node --check lib/mailer.js && eslint firestore.rules"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@google/genai": "^3.12.0",
+    "eslint": "^10.17.0",
+    "express": "^4.21.2",
+    "firebase": "^13.5.1",
+    "nodemailer": "^11.4.0"
+  }
+}

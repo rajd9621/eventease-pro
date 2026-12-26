@@ -5,7 +5,7 @@
     "category": "Venue",
     "tier": "Silver",
     "price": 25000,
-    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/community_hall.jpg",
     "tags": [
       "hall",
       "budget",
@@ -18,7 +18,7 @@
     "category": "Venue",
     "tier": "Gold",
     "price": 60000,
-    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/banquet_hall.jpg",
     "tags": [
       "banquet",
       "ac",
@@ -31,7 +31,7 @@
     "category": "Venue",
     "tier": "Gold",
     "price": 90000,
-    "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/garden_lawn.jpg",
     "tags": [
       "outdoor",
       "lawn"
@@ -43,7 +43,7 @@
     "category": "Venue",
     "tier": "Platinum",
     "price": 200000,
-    "image": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/wedding_mandap.jpg",
     "tags": [
       "hotel",
       "luxury",
@@ -56,7 +56,7 @@
     "category": "Decoration",
     "tier": "Silver",
     "price": 15000,
-    "image": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/birthday_party.jpg",
     "tags": [
       "balloons",
       "birthday"
@@ -68,7 +68,7 @@
     "category": "Decoration",
     "tier": "Gold",
     "price": 45000,
-    "image": "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/floral_decor.jpg",
     "tags": [
       "flowers",
       "stage"
@@ -80,7 +80,7 @@
     "category": "Decoration",
     "tier": "Gold",
     "price": 50000,
-    "image": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/floral_decor.jpg",
     "tags": [
       "flowers",
       "entrance"
@@ -92,7 +92,7 @@
     "category": "Decoration",
     "tier": "Platinum",
     "price": 100000,
-    "image": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/royal_decor.jpg",
     "tags": [
       "royal",
       "drapes",
@@ -105,7 +105,7 @@
     "category": "Catering",
     "tier": "Silver",
     "price": 450,
-    "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/catering_buffet.jpg",
     "tags": [
       "veg",
       "buffet"
@@ -117,7 +117,7 @@
     "category": "Catering",
     "tier": "Gold",
     "price": 650,
-    "image": "https://images.unsplash.com/photo-1508997449629-303059a039c0?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/catering_buffet.jpg",
     "tags": [
       "live counter",
       "veg",
@@ -130,7 +130,7 @@
     "category": "Catering",
     "tier": "Platinum",
     "price": 1200,
-    "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/catering_buffet.jpg",
     "tags": [
       "multi-cuisine",
       "premium"
@@ -142,7 +142,7 @@
     "category": "Photography",
     "tier": "Silver",
     "price": 20000,
-    "image": "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/photography_crew.jpg",
     "tags": [
       "candid",
       "photo"
@@ -154,7 +154,7 @@
     "category": "Photography",
     "tier": "Platinum",
     "price": 90000,
-    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/photography_crew.jpg",
     "tags": [
       "video",
       "drone",
@@ -167,7 +167,7 @@
     "category": "Wedding",
     "tier": "Platinum",
     "price": 1200000,
-    "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/wedding_mandap.jpg",
     "tags": [
       "wedding",
       "mandap"
@@ -179,7 +179,7 @@
     "category": "Wedding",
     "tier": "Silver",
     "price": 250000,
-    "image": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/garden_lawn.jpg",
     "tags": [
       "wedding",
       "small"
@@ -191,7 +191,7 @@
     "category": "Birthday",
     "tier": "Gold",
     "price": 60000,
-    "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/birthday_party.jpg",
     "tags": [
       "birthday",
       "theme"
@@ -203,7 +203,7 @@
     "category": "Birthday",
     "tier": "Silver",
     "price": 25000,
-    "image": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/birthday_party.jpg",
     "tags": [
       "birthday",
       "kids"
@@ -215,7 +215,7 @@
     "category": "Corporate",
     "tier": "Gold",
     "price": 250000,
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/corporate_stage.jpg",
     "tags": [
       "conference",
       "corporate"
@@ -227,7 +227,7 @@
     "category": "Corporate",
     "tier": "Platinum",
     "price": 700000,
-    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/corporate_stage.jpg",
     "tags": [
       "awards",
       "stage",
@@ -240,7 +240,7 @@
     "category": "Concert",
     "tier": "Gold",
     "price": 350000,
-    "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/concert_dj.jpg",
     "tags": [
       "concert",
       "lights",
@@ -253,7 +253,7 @@
     "category": "Concert",
     "tier": "Platinum",
     "price": 900000,
-    "image": "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/concert_dj.jpg",
     "tags": [
       "fest",
       "crowd"
@@ -265,7 +265,7 @@
     "category": "Wedding",
     "tier": "Gold",
     "price": 100000,
-    "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/royal_decor.jpg",
     "tags": [
       "anniversary",
       "romantic"
@@ -277,7 +277,7 @@
     "category": "Decoration",
     "tier": "Gold",
     "price": 75000,
-    "image": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/baby_shower.jpg",
     "tags": [
       "baby shower",
       "pastel"
@@ -289,7 +289,7 @@
     "category": "Venue",
     "tier": "Gold",
     "price": 60000,
-    "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/banquet_hall.jpg",
     "tags": [
       "party",
       "celebration"

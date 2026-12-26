@@ -1,22 +1,45 @@
 /* ============================================================
    EventEase Pro - booking page logic
+   Mumbai, Thane & Palghar venues + Pre-booking availability queries
    ============================================================ */
 
-let EVENTS = [], SERVICES = [];
+let EVENTS = [], SERVICES = [], LOCATIONS = [];
 let currentEvent = null;
 let cateringSel = {};        // { menuName: plates }
-let platesTouched = {};      // { menuName: true } once the user edits it
+let platesTouched = {};      // { menuName: true }
 let menuEditors = {};        // { menuName: { course: [dishes] } }
 let themeState = { name: "", custom: false, description: "", imageUrl: "" };
 let selectedVenue = null;
 let quoteTimer = null;
 
+function todayIso() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  await Auth.init();
   renderNav();
+
+  const minDate = todayIso();
+  const fDate = document.getElementById("fDate");
+  const qDate = document.getElementById("qDate");
+  if (fDate) fDate.min = minDate;
+  if (qDate) qDate.min = minDate;
+
   try {
-    [EVENTS, SERVICES] = await Promise.all([api("/api/events"), api("/api/services")]);
+    const [evs, svcs, locData] = await Promise.all([
+      api("/api/events"),
+      api("/api/services"),
+      api("/api/locations")
+    ]);
+    EVENTS = evs;
+    SERVICES = svcs;
+    LOCATIONS = (locData && locData.districts) || [];
+    populateAreaSuggestions();
   } catch (e) {
-    showAlert(document.getElementById("bookAlert"), "Could not load data. Is the Java server running?");
+    showAlert(document.getElementById("bookAlert"), "Could not load event catalogue. Please refresh the page.");
     return;
   }
 
@@ -26,11 +49,44 @@ document.addEventListener("DOMContentLoaded", async () => {
   prefillUser();
   wireEvents();
 
-  const evId = new URLSearchParams(location.search).get("event");
-  if (evId && EVENTS.some(e => e.id === evId)) document.getElementById("eventSelect").value = evId;
+  const params = new URLSearchParams(location.search);
+  const evId = params.get("event");
+  if (evId && EVENTS.some(e => e.id === evId)) {
+    document.getElementById("eventSelect").value = evId;
+  }
+  const districtParam = params.get("district");
+  if (districtParam && ["Mumbai", "Thane", "Palghar"].includes(districtParam)) {
+    document.getElementById("fDistrict").value = districtParam;
+    document.getElementById("venueDistrict").value = districtParam;
+    document.getElementById("qDistrict").value = districtParam;
+  }
+  const areaParam = params.get("area");
+  if (areaParam) {
+    document.getElementById("fLocation").value = areaParam;
+    document.getElementById("venueArea").value = areaParam;
+  }
+
   onEventChange();
   applyAiPlan();
+
+  if (params.get("venueId")) {
+    const r = document.querySelector('input[name="venueArrangement"][value="arrange"]');
+    if (r) { r.checked = true; updateVenueVisibility(); }
+    await findVenues(params.get("venueId"));
+  }
 });
+
+function populateAreaSuggestions() {
+  const dl = document.getElementById("areaSuggestions");
+  if (!dl) return;
+  const opts = [];
+  for (const d of LOCATIONS) {
+    for (const a of (d.areas || [])) {
+      opts.push(`<option value="${esc(a)}">${esc(a)} (${esc(d.name)})</option>`);
+    }
+  }
+  dl.innerHTML = opts.join("");
+}
 
 /* ---------------- helpers ---------------- */
 function guestBandMult() {
@@ -50,7 +106,7 @@ function adjPrice(base, id) {
 /* ---------------- event ---------------- */
 function buildEventSelect() {
   document.getElementById("eventSelect").innerHTML =
-    EVENTS.map(e => `<option value="${e.id}">${e.icon} ${esc(e.name)}</option>`).join("");
+    EVENTS.map(e => `<option value="${esc(e.id)}">${e.icon} ${esc(e.name)}</option>`).join("");
 }
 
 function onEventChange() {
@@ -60,7 +116,7 @@ function onEventChange() {
 
   document.getElementById("eventInfo").innerHTML = `
     <div class="event-info-box">
-      <img src="${currentEvent.image}" alt="" />
+      <img src="${esc(safeImgUrl(currentEvent.image))}" alt="${esc(currentEvent.name)}" />
       <div>
         <p class="hint" style="margin-bottom:8px">${esc(currentEvent.description)}</p>
         <div class="pill-row">
@@ -96,17 +152,17 @@ function buildServiceBlocks() {
         <div class="svc-extra" data-extra="catering"></div>
       </div>`;
     }
-    return `<div class="svc-block" data-block="${s.id}">
+    return `<div class="svc-block" data-block="${esc(s.id)}">
       <div class="svc-head">
-        <h4><input type="checkbox" class="svc-check" data-svc="${s.id}" /> ${s.icon} ${esc(s.name)} <span class="pill">${esc(s.unit || "")}</span></h4>
-        <span class="hint" data-price-hint="${s.id}"></span>
+        <h4><input type="checkbox" class="svc-check" data-svc="${esc(s.id)}" /> ${s.icon} ${esc(s.name)} <span class="pill">${esc(s.unit || "")}</span></h4>
+        <span class="hint" data-price-hint="${esc(s.id)}"></span>
       </div>
       <div class="field">
-        <select class="svc-select" data-svc-select="${s.id}" disabled>
+        <select class="svc-select" data-svc-select="${esc(s.id)}" disabled>
           <option value="">-- not selected --</option>
         </select>
       </div>
-      <div class="svc-extra" data-extra="${s.id}"></div>
+      <div class="svc-extra" data-extra="${esc(s.id)}"></div>
     </div>`;
   }).join("");
 
@@ -140,7 +196,7 @@ function rebuildServiceOptions() {
     const hint = document.querySelector(`[data-price-hint="${s.id}"]`);
     if (hint) {
       const m = multFor(s.id), b = guestBandMult();
-      let t = [];
+      const t = [];
       if (m !== 1) t.push("event x" + m);
       if (b !== 1) t.push("guests x" + b);
       hint.textContent = t.length ? "adjusted (" + t.join(", ") + ")" : "";
@@ -170,7 +226,6 @@ function cateringOptions() {
 function renderCatering() {
   const picker = document.querySelector('[data-menu-picker="catering"]');
   if (!picker) return;
-  const guests = Number(document.getElementById("fGuests").value) || 0;
 
   picker.innerHTML = cateringOptions().map(o => {
     const on = cateringSel[o.name] !== undefined;
@@ -216,13 +271,10 @@ function toggleMenu(name) {
   }
   redistributePlates();
   renderCatering();
+  updateTimeNote();
   refreshQuote();
 }
 
-/**
- * Splits the guest count across the selected menus. Menus the user has edited
- * by hand are left alone; the rest share whatever is left over.
- */
 function redistributePlates() {
   const names = Object.keys(cateringSel);
   if (!names.length) return;
@@ -232,7 +284,7 @@ function redistributePlates() {
   if (!free.length) return;
   const remaining = Math.max(0, guests - touchedSum);
   const each = Math.max(1, Math.floor(remaining / free.length));
-  let rem = remaining - each * free.length;
+  const rem = remaining - each * free.length;
   free.forEach((n, i) => { cateringSel[n] = each + (i === 0 ? Math.max(0, rem) : 0); });
 }
 
@@ -266,11 +318,11 @@ function renderMenuEditors() {
             <div class="menu-course" data-m="${esc(name)}" data-c="${esc(course)}">
               <div class="course-title">${esc(course)}</div>
               <div class="dish-chips">
-                ${(menuEditors[name][course] || []).map(d => `<span class="dish-chip">${esc(d)}<button class="dish-x" data-m="${esc(name)}" data-c="${esc(course)}" data-d="${esc(d)}">&times;</button></span>`).join("")}
+                ${(menuEditors[name][course] || []).map(d => `<span class="dish-chip">${esc(d)}<button type="button" class="dish-x" data-m="${esc(name)}" data-c="${esc(course)}" data-d="${esc(d)}">&times;</button></span>`).join("")}
               </div>
               <div class="add-dish-row">
                 <input class="dish-input" data-m="${esc(name)}" data-c="${esc(course)}" placeholder="Add a dish" />
-                <button class="btn btn-sm add-dish-btn" data-m="${esc(name)}" data-c="${esc(course)}">Add</button>
+                <button type="button" class="btn btn-sm add-dish-btn" data-m="${esc(name)}" data-c="${esc(course)}">Add</button>
               </div>
             </div>`).join("")}
         </div>
@@ -296,52 +348,162 @@ function renderMenuEditors() {
 function updateVenueVisibility() {
   const arr = document.querySelector('input[name="venueArrangement"]:checked').value;
   document.getElementById("venueCard").style.display = arr === "arrange" ? "" : "none";
-  if (arr !== "arrange") { selectedVenue = null; renderVenueResults([]); }
+  if (arr !== "arrange") {
+    selectedVenue = null;
+    document.getElementById("venueResults").innerHTML = "";
+  }
 }
 
-async function findVenues() {
+async function findVenues(autoSelectId = "") {
   const area = document.getElementById("venueArea").value.trim();
+  const district = document.getElementById("venueDistrict").value;
+  const tier = document.getElementById("venueTier").value;
   const guests = Number(document.getElementById("fGuests").value) || 0;
   const box = document.getElementById("venueResults");
-  box.innerHTML = '<p class="hint">Looking for venues that can host your guests...</p>';
+  box.innerHTML = '<p class="hint">Searching venues in Mumbai, Thane &amp; Palghar...</p>';
   try {
-    const res = await api(`/api/venues?guests=${guests}&area=${encodeURIComponent(area)}`);
-    renderVenueResults(res.venues || []);
+    const qs = new URLSearchParams({ guests: String(guests), area, district, tier });
+    const res = await api(`/api/venues?${qs.toString()}`);
+    if (res.unsupportedArea) {
+      box.innerHTML = `<div class="alert alert-error show">${esc(res.regionNotice)}</div>` +
+        `<p class="hint">Showing available venues in Mumbai, Thane, and Palghar instead:</p>`;
+      renderVenueResults(res.venues || [], true);
+      return;
+    }
+    const list = res.venues || [];
+    if (autoSelectId) {
+      const match = list.find(v => v.id === autoSelectId);
+      if (match) selectedVenue = match;
+    }
+    renderVenueResults(list, false);
+    if (autoSelectId && selectedVenue) refreshQuote();
   } catch (e) {
     box.innerHTML = `<p class="hint" style="color:#b91c1c">${esc(e.message)}</p>`;
   }
 }
 
-function renderVenueResults(list) {
+function renderVenueResults(list, append = false) {
   const box = document.getElementById("venueResults");
-  if (!list.length) { box.innerHTML = '<p class="hint">No venues matched. Try a different area or fewer guests.</p>'; return; }
-  const guests = Number(document.getElementById("fGuests").value) || 0;
-  box.innerHTML = `<div class="venue-grid">` + list.map(v => {
+  if (!list.length) {
+    const emptyMsg = '<p class="hint">No venues matched in Mumbai, Thane &amp; Palghar. Try another area or fewer guests, or submit an availability query above.</p>';
+    box.innerHTML = append ? box.innerHTML + emptyMsg : emptyMsg;
+    return;
+  }
+  const gridHtml = `<div class="venue-grid">` + list.map(v => {
     const price = Math.round((v.basePrice * multFor("venue") * guestBandMult()) / 10) * 10;
     const sel = selectedVenue && selectedVenue.id === v.id;
+    const img = safeImgUrl(v.image);
     return `<div class="venue-card ${sel ? "on" : ""}" data-vid="${esc(v.id)}">
-      <div class="venue-thumb" style="background-image:url('${v.image}')">
+      <div class="venue-thumb" style="background-image:url('${esc(img)}')">
         <span class="badge-tier">${esc(v.tier)}</span>
       </div>
       <div class="venue-body">
         <h4>${esc(v.name)}</h4>
-        <p class="hint">${esc(v.area)}, ${esc(v.city)} &bull; holds ${v.capacity}</p>
+        <p class="hint">${esc(v.area)}, ${esc(v.district)} &bull; holds ${v.capacity}</p>
         <div class="pill-row" style="margin:6px 0">
           ${v.areaMatch ? '<span class="pill" style="background:#dcfce7;color:#15803d">Near you</span>' : ''}
-          <span class="pill">Available</span>
+          <span class="pill">${esc(v.district)}</span>
         </div>
         <div class="venue-price">${inr(price)}</div>
-        <button class="btn btn-sm ${sel ? 'btn-gold' : ''}">${sel ? "Selected" : "Select this venue"}</button>
+        <button type="button" class="btn btn-sm ${sel ? 'btn-gold' : ''}">${sel ? "Selected" : "Select this venue"}</button>
       </div>
     </div>`;
   }).join("") + `</div>`;
 
-  box.querySelectorAll(".venue-card").forEach(card => card.querySelector("button").onclick = () => {
-    const id = card.dataset.vid;
-    selectedVenue = (selectedVenue && selectedVenue.id === id) ? null : list.find(v => v.id === id);
-    renderVenueResults(list);
-    refreshQuote();
+  if (append) {
+    const holder = document.createElement("div");
+    holder.innerHTML = gridHtml;
+    box.appendChild(holder.firstChild);
+  } else {
+    box.innerHTML = gridHtml;
+  }
+
+  box.querySelectorAll(".venue-card").forEach(card => {
+    card.querySelector("button").onclick = () => {
+      const id = card.dataset.vid;
+      selectedVenue = (selectedVenue && selectedVenue.id === id) ? null : list.find(v => v.id === id);
+      if (selectedVenue && selectedVenue.district) {
+        document.getElementById("fDistrict").value = selectedVenue.district;
+      }
+      renderVenueResults(list, false);
+      refreshQuote();
+    };
   });
+}
+
+/* ---------------- pre-booking availability query ---------------- */
+async function submitAvailabilityQuery() {
+  const alertEl = document.getElementById("queryAlert");
+  hideAlert(alertEl);
+  const payload = {
+    name: document.getElementById("qName").value.trim(),
+    email: document.getElementById("qEmail").value.trim(),
+    phone: document.getElementById("qPhone").value.trim(),
+    district: document.getElementById("qDistrict").value,
+    area: document.getElementById("qArea").value.trim(),
+    suggestedVenue: document.getElementById("qSuggestedVenue").value.trim(),
+    eventDate: document.getElementById("qDate").value,
+    guests: Number(document.getElementById("qGuests").value) || 0,
+    message: document.getElementById("qMessage").value.trim()
+  };
+
+  if (!payload.name || !payload.email || !payload.area || !payload.eventDate || payload.guests <= 0) {
+    showAlert(alertEl, "Please fill in your name, email, area, event date, and expected guests.");
+    return;
+  }
+
+  const btn = document.getElementById("submitQueryBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  try {
+    const res = await api("/api/queries", { method: "POST", body: payload });
+    const q = res.query;
+    showAlert(alertEl, `Query sent! Reference ID: ${q.id}. Save this ID to check the organiser's reply anytime.`, "success");
+    document.getElementById("querySubmittedRef").innerHTML = `Your Query ID: <b>${esc(q.id)}</b>`;
+    document.getElementById("qLookupCode").value = q.id;
+    renderQueryLookup([q]);
+    toast("Availability query submitted!", "success");
+  } catch (e) {
+    showAlert(alertEl, e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Send Availability Query";
+  }
+}
+
+async function lookupQuery() {
+  const code = document.getElementById("qLookupCode").value.trim();
+  const box = document.getElementById("qLookupResult");
+  if (!code) {
+    box.innerHTML = '<p class="hint" style="color:#b91c1c">Please enter a Query ID.</p>';
+    return;
+  }
+  box.innerHTML = '<p class="hint">Checking status...</p>';
+  try {
+    const list = await api(`/api/queries?code=${encodeURIComponent(code)}`);
+    renderQueryLookup(list);
+  } catch (e) {
+    box.innerHTML = `<p class="hint" style="color:#b91c1c">${esc(e.message)}</p>`;
+  }
+}
+
+function renderQueryLookup(list) {
+  const box = document.getElementById("qLookupResult");
+  if (!list || !list.length) {
+    box.innerHTML = '<p class="hint">No query found for that ID.</p>';
+    return;
+  }
+  box.innerHTML = list.map(q => `
+    <div class="query-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b>${esc(q.id)} &mdash; ${esc(q.area)}, ${esc(q.district)}</b>
+        <span class="status-badge ${statusBadgeClass(q.status)}">${esc(q.status)}</span>
+      </div>
+      <p class="hint" style="margin:4px 0">Date: ${esc(q.eventDate)} &bull; ${q.guests} guests${q.suggestedVenue ? " &bull; Suggested: " + esc(q.suggestedVenue) : ""}</p>
+      ${q.adminReply
+        ? `<div style="margin-top:8px;padding:10px 12px;background:#f8f5ff;border-radius:10px;font-size:0.9rem"><b>Organiser Reply:</b> ${esc(q.adminReply)}</div>`
+        : '<p class="hint" style="margin-top:6px">Waiting for organiser response. Check back soon or view in My Bookings if logged in.</p>'}
+    </div>`).join("");
 }
 
 /* ---------------- theme ---------------- */
@@ -351,24 +513,26 @@ function themeList() {
 }
 
 function buildThemeSelect() {
-  document.getElementById("themeSelect").innerHTML =
-    themeList().map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");
+  const ts = document.getElementById("themeSelect");
+  ts.innerHTML = themeList().map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join("");
+  if (ts.value) themeState.name = ts.value;
 }
 
 function updateThemeCard() {
   const checked = document.querySelector('.svc-check[data-svc="decoration"]');
   const on = checked && checked.checked;
   document.getElementById("themeCard").style.display = on ? "" : "none";
-  onThemeChange();
+  if (on) onThemeChange();
 }
 
 function renderThemePreview() {
   const box = document.getElementById("themePreviewBox");
   if (!box) return;
   const t = themeList().find(x => x.name === document.getElementById("themeSelect").value);
-  if (!t || !t.image) { box.innerHTML = ""; return; }
+  const img = t ? safeImgUrl(t.image) : "";
+  if (!t || !img) { box.innerHTML = ""; return; }
   box.innerHTML = `<div class="theme-preview">
-      <img src="${t.image}" alt="${esc(t.name)}" />
+      <img src="${esc(img)}" alt="${esc(t.name)}" style="cursor:pointer" onclick="openImageModal('${esc(img)}', '${esc(t.name)}')" />
       <p class="hint" style="margin-top:8px">${esc(t.desc || "")}</p>
     </div>`;
 }
@@ -387,13 +551,17 @@ async function onThemeFile(e) {
   const file = e.target.files[0];
   if (!file) return;
   const prev = document.getElementById("themePreview");
+  if (!Auth.isLoggedIn()) {
+    prev.innerHTML = '<span class="hint" style="color:#b91c1c">Please log in first to upload a custom reference image.</span>';
+    return;
+  }
   prev.innerHTML = '<span class="hint">Uploading image...</span>';
   const reader = new FileReader();
   reader.onload = async () => {
     try {
       const res = await api("/api/upload", { method: "POST", auth: true, body: { name: file.name, dataUrl: reader.result } });
       themeState.imageUrl = res.url;
-      prev.innerHTML = `<img src="${res.url}" alt="theme" style="max-width:220px;border-radius:12px;border:1.5px solid var(--line)" />`;
+      prev.innerHTML = `<img src="${esc(safeImgUrl(res.url))}" alt="theme" style="max-width:220px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer" onclick="openImageModal('${esc(safeImgUrl(res.url))}', 'Custom Theme Reference')" />`;
     } catch (err) {
       prev.innerHTML = `<span class="hint" style="color:#b91c1c">${esc(err.message)}</span>`;
     }
@@ -414,7 +582,9 @@ function currentSelections() {
 }
 
 function currentCateringMenus() {
-  return Object.entries(cateringSel).map(([name, plates]) => ({ name, plates }));
+  return Object.entries(cateringSel)
+    .filter(([, plates]) => Number(plates) > 0)
+    .map(([name, plates]) => ({ name, plates: Number(plates) }));
 }
 
 function hoursBetween(start, end) {
@@ -432,7 +602,7 @@ function updateTimeNote() {
   const extra = Math.max(0, h - inc);
   document.getElementById("timeNote").textContent =
     `Duration: ${h} hour(s). Included: ${inc} hour(s).` +
-    (extra > 0 ? ` Extra ${extra} hour(s) will be charged and catering charges rise.` : " No time-extension charge.");
+    (extra > 0 ? ` Extra ${extra} hour(s) will be charged and catering charges adjust.` : " No time-extension charge.");
 }
 
 function refreshQuote() {
@@ -450,7 +620,7 @@ function refreshQuote() {
       selections: currentSelections(),
       cateringMenus: currentCateringMenus()
     };
-    try { renderSummary(await api("/api/quote", { method: "POST", body })); } catch (e) { /* ignore */ }
+    try { renderSummary(await api("/api/quote", { method: "POST", body })); } catch { /* ignore */ }
   }, 220);
 }
 
@@ -459,7 +629,8 @@ function renderSummary(q) {
   const totEl = document.getElementById("summaryTotals");
   if (!q || !q.lines || !q.lines.length) {
     linesEl.innerHTML = '<p class="empty">Choose an event and services to see the price.</p>';
-    totEl.innerHTML = ""; return;
+    totEl.innerHTML = "";
+    return;
   }
   linesEl.innerHTML = q.lines.map(l => `
     <div class="line">
@@ -470,35 +641,49 @@ function renderSummary(q) {
     <div class="line"><span>Subtotal</span><b>${inr(q.subtotal)}</b></div>
     <div class="line"><span>GST (5%)</span><b>${inr(q.gst)}</b></div>
     <div class="total"><span>Total</span><span>${inr(q.total)}</span></div>
-    <div class="advance">Advance to pay now (30%): <b>${inr(q.advance)}</b></div>`;
+    <div class="advance">Suggested advance (after confirmation, 30%): <b>${inr(q.advance)}</b></div>`;
 
-  const adv = document.getElementById("fPayAdvance");
-  if (adv && !adv.dataset.touched) adv.value = q.advance;
   const hint = document.getElementById("advanceHint");
-  if (hint) hint.textContent = "Suggested advance: " + inr(q.advance);
+  if (hint) hint.textContent = `Estimated advance payable after confirmation: ${inr(q.advance)} (30% of ${inr(q.total)}).`;
 }
 
 /* ---------------- wiring ---------------- */
 function wireEvents() {
   document.getElementById("eventSelect").onchange = onEventChange;
   ["fStart", "fEnd"].forEach(id => document.getElementById(id).onchange = () => { updateTimeNote(); refreshQuote(); });
-  document.getElementById("fGuests").oninput = () => { redistributePlates(); renderCatering(); refreshQuote(); };
+  document.getElementById("fGuests").oninput = () => {
+    redistributePlates();
+    renderCatering();
+    updateTimeNote();
+    refreshQuote();
+  };
+  document.getElementById("fDistrict").onchange = () => {
+    const vd = document.getElementById("venueDistrict");
+    if (vd) vd.value = document.getElementById("fDistrict").value;
+  };
   document.getElementById("fLocation").oninput = () => {
     const va = document.getElementById("venueArea");
     if (va && !va.value) va.value = document.getElementById("fLocation").value;
   };
 
   document.querySelectorAll('input[name="venueArrangement"]').forEach(r => r.onchange = () => {
-    updateVenueVisibility(); refreshQuote();
+    updateVenueVisibility();
+    refreshQuote();
   });
-  document.getElementById("findVenues").onclick = findVenues;
+  document.getElementById("findVenues").onclick = () => findVenues();
 
   document.getElementById("themeSelect").onchange = onThemeChange;
   document.getElementById("themeDesc").oninput = () => { themeState.description = document.getElementById("themeDesc").value; };
   document.getElementById("themeFile").onchange = onThemeFile;
 
-  const adv = document.getElementById("fPayAdvance");
-  adv.oninput = () => { adv.dataset.touched = "1"; };
+  document.getElementById("submitQueryBtn").onclick = submitAvailabilityQuery;
+  document.getElementById("lookupQueryBtn").onclick = lookupQuery;
+  document.getElementById("toggleQueryFormBtn").onclick = (e) => {
+    const wrap = document.getElementById("queryFormWrap");
+    const hidden = wrap.style.display === "none";
+    wrap.style.display = hidden ? "block" : "none";
+    e.target.textContent = hidden ? "Hide Form" : "Ask Query";
+  };
 
   document.getElementById("submitBtn").onclick = submitBooking;
 }
@@ -509,12 +694,15 @@ function prefillUser() {
   document.getElementById("fName").value = u.name || "";
   document.getElementById("fEmail").value = u.email || "";
   document.getElementById("fPhone").value = u.phone || "";
+  document.getElementById("qName").value = u.name || "";
+  document.getElementById("qEmail").value = u.email || "";
+  document.getElementById("qPhone").value = u.phone || "";
 }
 
 /* ---------------- AI plan ---------------- */
 function applyAiPlan() {
   let plan;
-  try { plan = JSON.parse(localStorage.getItem("ee_ai_plan") || "null"); } catch (e) { plan = null; }
+  try { plan = JSON.parse(localStorage.getItem("ee_ai_plan") || "null"); } catch { plan = null; }
   if (!plan) return;
   localStorage.removeItem("ee_ai_plan");
 
@@ -523,6 +711,14 @@ function applyAiPlan() {
     onEventChange();
   }
   if (plan.guests) document.getElementById("fGuests").value = plan.guests;
+  if (plan.district && ["Mumbai", "Thane", "Palghar"].includes(plan.district)) {
+    document.getElementById("fDistrict").value = plan.district;
+    document.getElementById("venueDistrict").value = plan.district;
+  }
+  if (plan.recommendedArea) {
+    document.getElementById("fLocation").value = plan.recommendedArea;
+    document.getElementById("venueArea").value = plan.recommendedArea.split(",")[0].trim();
+  }
 
   const sel = plan.selections || {};
   Object.entries(sel).forEach(([sid, opt]) => {
@@ -534,13 +730,14 @@ function applyAiPlan() {
     }
     if (sid === "catering") {
       const o = cateringOptions().find(x => x.name === opt);
-      if (o) { toggleMenu(opt); }
+      if (o) toggleMenu(opt);
       return;
     }
     const cb = document.querySelector(`.svc-check[data-svc="${sid}"]`);
     const dd = document.querySelector(`[data-svc-select="${sid}"]`);
     if (!cb || !dd) return;
-    cb.checked = true; dd.disabled = false;
+    cb.checked = true;
+    dd.disabled = false;
     if (Array.prototype.some.call(dd.options, o => o.value === opt)) dd.value = opt;
     renderIncludes(sid);
     if (sid === "decoration") updateThemeCard();
@@ -548,10 +745,19 @@ function applyAiPlan() {
 
   if (plan.theme) {
     const ts = document.getElementById("themeSelect");
-    if (Array.prototype.some.call(ts.options, o => o.value === plan.theme)) { ts.value = plan.theme; onThemeChange(); }
+    if (Array.prototype.some.call(ts.options, o => o.value === plan.theme)) {
+      ts.value = plan.theme;
+      onThemeChange();
+    }
+  }
+  if (plan.recommendedVenueId) {
+    const r = document.querySelector('input[name="venueArrangement"][value="arrange"]');
+    if (r) r.checked = true;
+    updateVenueVisibility();
+    findVenues(plan.recommendedVenueId);
   }
   refreshQuote();
-  showAlert(document.getElementById("bookAlert"), "Filled in from your AI plan. Please review the details and confirm.", "info");
+  showAlert(document.getElementById("bookAlert"), "Filled in from your AI plan. Please review details and submit your booking request.", "info");
 }
 
 /* ---------------- submit ---------------- */
@@ -560,67 +766,87 @@ async function submitBooking() {
   hideAlert(alertEl);
 
   if (!Auth.isLoggedIn()) {
-    showAlert(alertEl, "Please log in first to complete your booking. Redirecting...", "info");
-    setTimeout(() => location.href = "login.html", 1200);
+    showAlert(alertEl, "Please log in first (with OTP verification) to submit your booking. Redirecting...", "info");
+    setTimeout(() => { location.href = "login.html"; }, 1100);
     return;
   }
   if (!document.getElementById("fAccept").checked) {
-    showAlert(alertEl, "Please accept the Terms & Conditions to continue."); return;
+    showAlert(alertEl, "Please accept the Terms & Conditions to continue.");
+    return;
   }
   const arr = document.querySelector('input[name="venueArrangement"]:checked').value;
   if (arr === "arrange" && !selectedVenue) {
-    showAlert(alertEl, "Please search and select a venue (or choose 'I have my own place')."); return;
+    showAlert(alertEl, "Please search and select a venue in Mumbai, Thane, or Palghar (or choose 'I have my own place').");
+    return;
   }
   const customEventName = document.getElementById("customEventName").value.trim();
   if (currentEvent.custom && !customEventName) {
-    showAlert(alertEl, "Please tell us what kind of event you want to plan."); return;
+    showAlert(alertEl, "Please tell us what kind of event you want to plan.");
+    return;
+  }
+  const dateVal = document.getElementById("fDate").value;
+  if (dateVal && dateVal < todayIso()) {
+    showAlert(alertEl, "Please choose today or a future event date.");
+    return;
   }
 
   const payload = {
     name: document.getElementById("fName").value.trim(),
     email: document.getElementById("fEmail").value.trim(),
     phone: document.getElementById("fPhone").value.trim(),
+    district: document.getElementById("fDistrict").value,
     location: document.getElementById("fLocation").value.trim(),
     eventId: currentEvent.id,
-    customEventName, customEventDescription: document.getElementById("customEventDescription").value.trim(),
+    customEventName,
+    customEventDescription: document.getElementById("customEventDescription").value.trim(),
     venueArrangement: arr,
     venueId: (arr === "arrange" && selectedVenue) ? selectedVenue.id : "",
-    date: document.getElementById("fDate").value,
+    date: dateVal,
     startTime: document.getElementById("fStart").value,
     endTime: document.getElementById("fEnd").value,
     guests: Number(document.getElementById("fGuests").value) || 0,
     selections: currentSelections(),
     cateringMenus: currentCateringMenus(),
-    theme: { name: themeState.name, custom: themeState.custom, description: document.getElementById("themeDesc").value.trim(), imageUrl: themeState.imageUrl },
+    theme: {
+      name: themeState.name,
+      custom: themeState.custom,
+      description: document.getElementById("themeDesc").value.trim(),
+      imageUrl: themeState.imageUrl
+    },
     customMenu: menuEditors,
     notes: document.getElementById("fNotes").value.trim(),
     feedback: document.getElementById("fFeedback").value.trim(),
-    acceptedTerms: true,
-    payment: {
-      method: document.getElementById("fPayMethod").value,
-      reference: document.getElementById("fPayRef").value.trim(),
-      advance: Number(document.getElementById("fPayAdvance").value) || 0
-    }
+    acceptedTerms: true
   };
 
   if (!payload.name || !payload.phone || !payload.email || !payload.location || !payload.date) {
-    showAlert(alertEl, "Please fill in name, email, phone, location and date."); return;
+    showAlert(alertEl, "Please fill in name, email, phone, location, and date.");
+    return;
   }
 
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
   try {
     const res = await api("/api/bookings", { method: "POST", body: payload, auth: true });
     const b = res.booking;
-    document.getElementById("successMsg").textContent = "Your booking request has been sent to the organiser.";
+    document.getElementById("successMsg").textContent =
+      "Your booking request has been sent to the organiser. Once confirmed, you can scan the QR code in My Bookings and upload your payment screenshot.";
     document.getElementById("successDetails").innerHTML = `
       <div class="line"><span>Booking ID</span><b>${esc(b.id)}</b></div>
+      <div class="line"><span>District</span><b>${esc(b.district)}</b></div>
       <div class="line"><span>Event</span><b>${esc(b.eventName)}</b></div>
       <div class="line"><span>Date</span><b>${esc(b.date)} (${esc(b.startTime)}-${esc(b.endTime)})</b></div>
       <div class="line"><span>Guests</span><b>${b.guests}</b></div>
+      <div class="line"><span>Payment Status</span><b>${esc(b.paymentStatus)}</b></div>
       <div class="line" style="font-size:1.1rem"><span>Total</span><b>${inr(b.total)}</b></div>`;
     document.getElementById("successPdfBtn").onclick = () => downloadBookingPdf(b.id);
     document.getElementById("successModal").classList.add("open");
     window.scrollTo(0, 0);
   } catch (err) {
     showAlert(alertEl, err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = "Submit Booking Request &rarr;";
   }
 }

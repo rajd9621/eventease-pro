@@ -1,32 +1,70 @@
 /* ============================================================
-   EventEase Pro - shared API + auth helpers
+   EventEase Pro - shared API + HttpOnly cookie session helpers
    ============================================================ */
 
-const API = ""; // same origin (Java backend serves this app)
+const API = ""; // same origin
 
-const Auth = {
-  get token() { return localStorage.getItem("ee_token"); },
-  get user() { try { return JSON.parse(localStorage.getItem("ee_user") || "null"); } catch { return null; } },
-  set(token, user) {
-    localStorage.setItem("ee_token", token);
-    localStorage.setItem("ee_user", JSON.stringify(user));
-  },
-  clear() { localStorage.removeItem("ee_token"); localStorage.removeItem("ee_user"); },
-  isLoggedIn() { return !!this.token; },
-  isAdmin() { return this.user && this.user.role === "admin"; },
-  logout() { this.clear(); location.href = "index.html"; }
-};
-
+let currentUser = null;
+let authInitPromise = null;
 let redirecting = false;
 
-/** Core fetch wrapper. Returns parsed JSON, throws on error. */
+const Auth = {
+  get user() { return currentUser; },
+  setUser(user) { currentUser = user || null; },
+  clear() { currentUser = null; },
+  isLoggedIn() { return !!currentUser; },
+  isAdmin() { return !!(currentUser && currentUser.role === "admin"); },
+  async init(force = false) {
+    if (authInitPromise && !force) return authInitPromise;
+    authInitPromise = (async () => {
+      try {
+        const res = await fetch(API + "/api/me", {
+          credentials: "same-origin",
+          headers: { "X-Requested-With": "EventEase" }
+        });
+        if (res.ok) {
+          currentUser = await res.json();
+        } else {
+          currentUser = null;
+        }
+      } catch {
+        currentUser = null;
+      }
+      return currentUser;
+    })();
+    return authInitPromise;
+  },
+  async logout() {
+    try {
+      await fetch(API + "/api/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "EventEase" }
+      });
+    } catch { /* ignore */ }
+    try {
+      if (window.EventEaseFirebase && typeof window.EventEaseFirebase.signOut === "function") {
+        await window.EventEaseFirebase.signOut();
+      }
+    } catch { /* ignore */ }
+    currentUser = null;
+    authInitPromise = null;
+    location.href = "index.html";
+  }
+};
+
+/** Core fetch wrapper using HttpOnly session cookies + CSRF header. */
 async function api(path, { method = "GET", body = null, auth = false } = {}) {
-  const headers = { "Content-Type": "application/json" };
-  if (auth && Auth.token) headers["Authorization"] = "Bearer " + Auth.token;
+  const headers = {
+    "X-Requested-With": "EventEase"
+  };
+  if (body !== null) headers["Content-Type"] = "application/json";
+
   const res = await fetch(API + path, {
     method,
+    credentials: "same-origin",
     headers,
-    body: body ? JSON.stringify(body) : null
+    body: body !== null ? JSON.stringify(body) : null
   });
   let data = null;
   try { data = await res.json(); } catch { data = {}; }
@@ -34,13 +72,12 @@ async function api(path, { method = "GET", body = null, auth = false } = {}) {
     const msg = (data && (data.error || data.message)) || ("Request failed (" + res.status + ")");
     const err = new Error(msg);
     err.status = res.status;
-    // an expired or missing token should never fail silently
     if (res.status === 401 && auth && !redirecting) {
       redirecting = true;
       Auth.clear();
       if (!/login\.html$/.test(location.pathname)) {
-        alert("Your session has expired. Please log in again.");
-        location.href = "login.html";
+        toast("Your session has expired. Please log in again.", "error");
+        setTimeout(() => { location.href = "login.html"; }, 900);
       }
     }
     throw err;
@@ -60,6 +97,23 @@ function esc(s) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+function safeImgUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (s.startsWith("/images/") || s.startsWith("/uploads/") || s.startsWith("images/") || s.startsWith("uploads/")) {
+    return s;
+  }
+  return "";
+}
+
+function statusBadgeClass(status) {
+  const s = String(status || "");
+  if (s.startsWith("Awaiting")) return "status-Awaiting";
+  if (s.startsWith("Pending Verification")) return "status-Pending";
+  if (s.startsWith("Payment Due")) return "status-Payment";
+  return "status-" + s.replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
 function showAlert(el, msg, type = "error") {
   if (!el) return;
   el.className = "alert alert-" + type + " show";
@@ -67,13 +121,60 @@ function showAlert(el, msg, type = "error") {
 }
 function hideAlert(el) { if (el) el.className = "alert"; }
 
+/* ---------- inline toast (replaces window.alert) ---------- */
+let toastTimer = null;
+function toast(msg, type = "info") {
+  let el = document.getElementById("eeToast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "eeToast";
+    el.className = "ee-toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.className = "ee-toast show " + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "ee-toast"; }, 3800);
+}
+
+/* ---------- safe image lightbox (replaces window.open) ---------- */
+function openImageModal(src, title = "Image Preview") {
+  const safe = safeImgUrl(src);
+  if (!safe) return;
+  let modal = document.getElementById("eeLightbox");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "eeLightbox";
+    modal.className = "ee-lightbox";
+    modal.innerHTML = `
+      <div class="ee-lightbox-inner" role="dialog" aria-modal="true">
+        <div class="ee-lightbox-bar">
+          <b id="eeLightboxTitle" style="font-size:0.95rem"></b>
+          <button type="button" class="modal-close" id="eeLightboxClose" title="Close">&times;</button>
+        </div>
+        <img id="eeLightboxImg" src="" alt="" />
+      </div>`;
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    document.body.appendChild(modal);
+    document.getElementById("eeLightboxClose").onclick = () => modal.classList.remove("open");
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) modal.classList.remove("open");
+    });
+  }
+  document.getElementById("eeLightboxTitle").textContent = title;
+  document.getElementById("eeLightboxImg").src = safe;
+  document.getElementById("eeLightboxImg").alt = title;
+  modal.classList.add("open");
+}
+
 /* ---------- booking PDF download ---------- */
 async function downloadBookingPdf(id, filename) {
   try {
     const res = await fetch(API + "/api/bookings/" + encodeURIComponent(id) + "/pdf", {
-      headers: { "Authorization": "Bearer " + Auth.token }
+      credentials: "same-origin",
+      headers: { "X-Requested-With": "EventEase" }
     });
-    if (!res.ok) { alert("Could not download the PDF summary."); return; }
+    if (!res.ok) { toast("Could not download the PDF summary.", "error"); return; }
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -83,8 +184,8 @@ async function downloadBookingPdf(id, filename) {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-  } catch (e) {
-    alert("Could not download the PDF summary.");
+  } catch {
+    toast("Could not download the PDF summary.", "error");
   }
 }
 

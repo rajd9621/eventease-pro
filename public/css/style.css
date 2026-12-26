@@ -84,7 +84,7 @@ input, select, textarea { font-family: inherit; }
   color: #fff;
   background:
     linear-gradient(115deg, rgba(38, 12, 84, 0.90), rgba(170, 20, 90, 0.55) 70%, rgba(38, 12, 84, 0.75)),
-    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    url("../images/wedding_mandap.jpg") center/cover no-repeat;
 }
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
@@ -128,7 +128,7 @@ input, select, textarea { font-family: inherit; }
   position: relative; color: #fff; padding: 64px 4% 54px; text-align: center;
   background:
     linear-gradient(120deg, rgba(38, 12, 84, .92), rgba(170, 20, 90, .62)),
-    url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    url("../images/banquet_hall.jpg") center/cover no-repeat;
 }
 .page-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; margin: 8px 0; }
 .page-head h2 span { background: linear-gradient(135deg, #fde68a, #fca5a5); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -319,7 +319,7 @@ tbody tr:hover { background: #fbfaff; }
 /* ------------------------- AUTH ------------------------- */
 .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 40px 4%;
   background: linear-gradient(120deg, rgba(38,12,84,.92), rgba(170,20,90,.72)),
-    url("https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=80") center/cover; }
+    url("../images/royal_decor.jpg") center/cover; }
 .auth-card { background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: 34px; width: min(440px, 100%); }
 .auth-card h2 { margin-bottom: 4px; }
 .auth-card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
@@ -370,7 +370,7 @@ tbody tr:hover { background: #fbfaff; }
 .cta-strip {
   position: relative; color: #fff; border-radius: 26px; padding: 54px; text-align: center; overflow: hidden;
   background: linear-gradient(120deg, rgba(38,12,84,.9), rgba(170,20,90,.72)),
-    url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=80") center/cover;
+    url("../images/floral_decor.jpg") center/cover;
 }
 .cta-strip h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 10px; }
 .cta-strip p { color: #f3e8ff; margin-bottom: 22px; }
@@ -444,3 +444,44 @@ footer a:hover { color: #c4b5fd; }
 
 /* ------------------------- THEME PREVIEW ------------------------- */
 .theme-preview img { width: 100%; max-width: 340px; border-radius: 14px; border: 1.5px solid var(--line); display: block; }
+
+/* ------------------------- OTP, QR PAYMENT, QUERY & LIGHTBOX ------------------------- */
+.otp-box { background: #f8f5ff; border: 1.5px solid #dfd3fb; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.otp-preview { margin-top: 10px; background: #fef9c3; border: 1px dashed #eab308; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; color: #713f12; text-align: center; }
+.otp-preview strong { font-size: 1.25rem; letter-spacing: 4px; display: block; margin-top: 2px; }
+.otp-input { text-align: center; font-size: 1.3rem !important; letter-spacing: 6px; font-weight: 700; }
+
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--muted); font-size: 0.82rem; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.btn-google { width: 100%; justify-content: center; background: #fff; color: #1f2937; border: 1.5px solid var(--line); box-shadow: none; }
+.btn-google:hover { background: #f8fafc; border-color: #cbd5e1; color: #111827; }
+
+.qr-panel { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: start; background: #f9f7ff; border: 1.5px solid #dfd3fb; border-radius: 16px; padding: 18px; margin-top: 10px; }
+.qr-preview { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.qr-preview img { width: 100%; max-width: 180px; border-radius: 10px; display: block; margin: 0 auto 8px; cursor: pointer; }
+.qr-placeholder { height: 140px; display: grid; place-items: center; color: var(--muted); font-size: 0.84rem; border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px; }
+@media (max-width: 620px) { .qr-panel { grid-template-columns: 1fr; } }
+
+.status-Awaiting, .status-Pending { background: #fef3c7; color: #92400e; }
+.status-Payment, .status-Unavailable { background: #fee2e2; color: #b91c1c; }
+.status-Confirmed, .status-Available, .status-Paid { background: #dcfce7; color: #166534; }
+.status-Rejected { background: #fee2e2; color: #b91c1c; }
+.status-Completed { background: #dbeafe; color: #1e40af; }
+.status-Cancelled { background: #f1f5f9; color: #475569; }
+.status-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+
+.query-card { border: 1.5px solid var(--line); border-radius: 16px; padding: 18px; background: #faf8ff; margin-top: 24px; }
+.query-item { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; margin-top: 10px; }
+
+.ee-lightbox { position: fixed; inset: 0; background: rgba(12, 8, 24, 0.85); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+.ee-lightbox.open { display: flex; }
+.ee-lightbox-inner { background: #fff; border-radius: 18px; padding: 14px; max-width: min(820px, 96vw); max-height: 92vh; display: flex; flex-direction: column; gap: 10px; }
+.ee-lightbox-inner img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 10px; }
+.ee-lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.ee-toast { position: fixed; bottom: 22px; right: 22px; z-index: 9998; max-width: 360px; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.22); display: none; }
+.ee-toast.show { display: block; }
+.ee-toast.error { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.ee-toast.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.ee-toast.info { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+

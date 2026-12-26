@@ -1,1 +1,29 @@
-[{"id":"304e033d","name":"Event Organiser","email":"admin@eventease.in","phone":"9876543210","password":"admin123","role":"admin","createdAt":"2026-10-15 08:13"},{"id":"c4d22863","name":"Raj","email":"srujandeva11@gmail.com","phone":"8591073547","password":"Raj","role":"citizen","createdAt":"2026-10-15 08:14"},{"id":"a51f61c2","name":"Raj","email":"rajdubey8591@gmail.com","phone":"9702549009","password":"Raj","role":"citizen","createdAt":"2026-10-15 08:35"}]
+[
+  {
+    "id": "304e033d",
+    "name": "Event Organiser",
+    "email": "admin@eventease.in",
+    "phone": "9876543210",
+    "password": "scrypt:f0e5be8948f812b9866a6a410f436a06:cf9463a61f1b509a277408497c57e516557deb13172299cdc2ab18602f33851379f2227938634e5747383fcdf80763b2998d292cb57b732c6bcc2cf746f8040d",
+    "role": "admin",
+    "createdAt": "2026-10-15 08:13"
+  },
+  {
+    "id": "c4d22863",
+    "name": "Raj",
+    "email": "srujandeva11@gmail.com",
+    "phone": "8591073547",
+    "password": "scrypt:b20f54718db07edc21e20721913ec2a2:adfef9e6308b9ffa63121244fcecb73e655c1608f73a4ab6af2a96abc2010d71640da8dcbff67299df74027c7648adea3f5121195fcd601b26e88a786d2a0165",
+    "role": "citizen",
+    "createdAt": "2026-10-15 08:14"
+  },
+  {
+    "id": "a51f61c2",
+    "name": "Raj",
+    "email": "rajdubey8591@gmail.com",
+    "phone": "9702549009",
+    "password": "scrypt:4766f388a4db0b157dbfd1c49e696ed9:3a46c917b0c99f41457e20f691e21be9c0468805855ea17629d920f4166954baa7284f0c6b7770effcff785bb7063267f98636d518733e6deb37ce3359fcd78f",
+    "role": "citizen",
+    "createdAt": "2026-10-15 08:35"
+  }
+]

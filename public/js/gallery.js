@@ -7,6 +7,7 @@ let activeCategory = "All";
 let activeTier = "All";
 
 document.addEventListener("DOMContentLoaded", async () => {
+  await Auth.init();
   renderNav();
   try {
     ALL = await api("/api/gallery");
@@ -14,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     render();
   } catch (e) {
     document.getElementById("galleryGrid").innerHTML =
-      '<div class="empty-state"><div class="big">&#9888;</div><p>Could not load gallery. Is the Java server running?</p></div>';
+      '<div class="empty-state"><div class="big">&#9888;</div><p>Could not load gallery. Please refresh the page.</p></div>';
   }
 });
 

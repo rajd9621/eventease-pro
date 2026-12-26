@@ -3,6 +3,7 @@
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", async () => {
+  await Auth.init();
   renderNav();
   try {
     const [events, services, gallery] = await Promise.all([
@@ -18,7 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (e) {
     console.error(e);
     const g = document.getElementById("eventGrid");
-    if (g) g.innerHTML = '<div class="empty-state"><div class="big">&#9888;</div><p>Could not load data. Is the Java server running?</p></div>';
+    if (g) g.innerHTML = '<div class="empty-state"><div class="big">&#9888;</div><p>Could not load event catalogue. Please refresh the page.</p></div>';
   }
 });
 

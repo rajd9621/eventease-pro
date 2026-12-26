@@ -13,6 +13,8 @@
     <nav>
       <a href="admin.html" class="active">Dashboard</a>
       <a href="#bookings">Bookings</a>
+      <a href="#queries">Venue Queries</a>
+      <a href="#paymentSettings">Payment QR</a>
       <a href="#catalogue">Catalogue</a>
       <a href="index.html">View Site</a>
     </nav>
@@ -23,20 +25,20 @@
   <section class="section" style="padding-top:44px">
     <div class="container">
       <h2>Organiser Dashboard</h2>
-      <p class="section-sub" style="margin-bottom:24px">Manage bookings, update status and reply to customers.</p>
+      <p class="section-sub" style="margin-bottom:24px">Manage Mumbai, Thane &amp; Palghar bookings, answer venue queries, update your payment QR, and verify customer payment screenshots.</p>
 
       <div class="alert" id="adminAlert"></div>
-
       <div class="stat-grid" id="statGrid"></div>
 
+      <!-- BOOKINGS -->
       <div id="bookings">
         <h3 style="margin:10px 0 14px">All Bookings</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Booking</th><th>Customer</th><th>Event &amp; Date</th>
-                <th>Guests</th><th>Total</th><th>Status</th><th>Action</th>
+                <th>Booking</th><th>Customer</th><th>Event &amp; Area</th>
+                <th>Guests</th><th>Total</th><th>Status &amp; Payment</th><th>Action</th>
               </tr>
             </thead>
             <tbody id="bookingsBody"></tbody>
@@ -44,6 +46,53 @@
         </div>
       </div>
 
+      <!-- VENUE AVAILABILITY QUERIES -->
+      <div id="queries" style="margin-top:44px">
+        <h3 style="margin-bottom:6px">Location Availability Queries</h3>
+        <p class="hint" style="margin-bottom:14px">Pre-booking inquiries submitted by guests and registered users across Mumbai, Thane, and Palghar.</p>
+        <div id="queriesList"></div>
+      </div>
+
+      <!-- PAYMENT QR SETTINGS -->
+      <div id="paymentSettings" style="margin-top:44px">
+        <h3 style="margin-bottom:6px">Payment QR &amp; UPI Settings</h3>
+        <p class="hint" style="margin-bottom:14px">Upload or update your payment QR code. Confirmed customers will see this QR code when paying and uploading their payment screenshot.</p>
+        <div class="card">
+          <div id="qrSettingsAlert" class="alert"></div>
+          <div class="qr-panel" style="margin-top:0">
+            <div class="qr-preview">
+              <div id="adminQrPreview"></div>
+              <button type="button" class="btn btn-sm btn-ghost" id="clearQrBtn" style="margin-top:8px;width:100%;justify-content:center">Remove QR</button>
+            </div>
+            <div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Payee / Organiser Name</label>
+                  <input id="qrPayeeName" placeholder="EventEase Pro Organiser" />
+                </div>
+                <div class="field">
+                  <label>UPI ID</label>
+                  <input id="qrUpiId" placeholder="eventease@upi" />
+                </div>
+                <div class="field full">
+                  <label>Upload / Replace QR Image (PNG, JPG, WEBP, max 5 MB)</label>
+                  <input id="qrFileInput" type="file" accept="image/*" />
+                </div>
+                <div class="field full">
+                  <label>Payment Instructions for Customers</label>
+                  <textarea id="qrNote" rows="2" placeholder="Pay only after booking confirmation. Attach screenshot with UPI reference ID."></textarea>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">
+                <button type="button" class="btn" id="saveQrSettingsBtn">Save Payment QR Settings</button>
+                <span class="hint" id="qrUpdatedAt"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATALOGUE -->
       <div id="catalogue" style="margin-top:44px">
         <h3 style="margin-bottom:14px">Catalogue Overview</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="catalogueWrap"></div>
@@ -64,19 +113,17 @@
 
       <div class="modal-tabs">
         <button class="modal-tab active" id="cmTabDetailsBtn" onclick="switchModalTab('details')">
-          &#128203; Booking Details
+          &#128203; Booking &amp; Payment
         </button>
         <button class="modal-tab" id="cmTabChatBtn" onclick="switchModalTab('chat')">
           &#128172; Chat with Customer <span id="cmChatBadge" class="tab-badge" style="display:none">0</span>
         </button>
       </div>
 
-      <!-- TAB 1: DETAILS -->
       <div id="cmTabDetails" class="modal-tab-content active">
         <div id="cmDetails"></div>
       </div>
 
-      <!-- TAB 2: CHAT -->
       <div id="cmTabChat" class="modal-tab-content">
         <div class="chat">
           <div class="chat-head" id="cmChatHead">
@@ -100,16 +147,16 @@
     </div>
   </div>
 
-
   <footer>
     <div class="foot-grid">
       <div><h4>EventEase Pro</h4><p>Organiser control panel.</p></div>
-      <div><h4>Quick Links</h4><ul><li><a href="admin.html#bookings">Bookings</a></li><li><a href="index.html">View Site</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>admin@eventease.in</li><li>Mumbai, Maharashtra</li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="admin.html#bookings">Bookings</a></li><li><a href="admin.html#queries">Venue Queries</a></li><li><a href="admin.html#paymentSettings">Payment QR</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>admin@eventease.in</li><li>Serving Mumbai, Thane &amp; Palghar</li></ul></div>
     </div>
-    <div class="foot-bottom">&copy; 2026 EventEase Pro.</div>
+    <div class="foot-bottom">&copy; 2026 EventEase Pro. Serving Mumbai, Thane &amp; Palghar.</div>
   </footer>
 
+  <script type="module" src="js/firebase-client.js"></script>
   <script src="js/api.js"></script>
   <script src="js/admin.js"></script>
 </body>

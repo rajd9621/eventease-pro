@@ -5,7 +5,7 @@
     "icon": "💍",
     "tagline": "Make your special day unforgettable.",
     "description": "Full-scale wedding planning with venue, decor, catering and photography handled end to end.",
-    "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/wedding_mandap.jpg",
     "accent": "#e11d48",
     "budgetTiers": [
       {
@@ -34,9 +34,9 @@
     },
     "serviceMultipliers": {
       "catering": 1.6,
-      "venue": 2.0,
+      "venue": 2,
       "decoration": 2.5,
-      "photography": 2.0,
+      "photography": 2,
       "entertainment": 1.8
     },
     "terms": [
@@ -51,7 +51,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -82,7 +82,7 @@
     "icon": "🎂",
     "tagline": "Celebrate another beautiful year.",
     "description": "Themed birthday parties for kids and adults with cake, decor and entertainment.",
-    "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/birthday_party.jpg",
     "accent": "#f59e0b",
     "budgetTiers": [
       {
@@ -110,11 +110,11 @@
       "customThemeCharge": 8000
     },
     "serviceMultipliers": {
-      "catering": 1.0,
-      "venue": 1.0,
-      "decoration": 1.0,
-      "photography": 1.0,
-      "entertainment": 1.0
+      "catering": 1,
+      "venue": 1,
+      "decoration": 1,
+      "photography": 1,
+      "entertainment": 1
     },
     "terms": [
       "The organiser base charge for a Birthday Party is ₹15,000 and covers up to 50 guests and 4 hours.",
@@ -127,7 +127,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -158,7 +158,7 @@
     "icon": "💼",
     "tagline": "Professional events made effortless.",
     "description": "Conferences, product launches, team offsites and award nights with AV support.",
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/corporate_stage.jpg",
     "accent": "#2563eb",
     "budgetTiers": [
       {
@@ -203,7 +203,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -234,7 +234,7 @@
     "icon": "👶",
     "tagline": "Welcome the little one with joy.",
     "description": "Warm, pastel-themed baby showers with decor, games and custom catering.",
-    "image": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/baby_shower.jpg",
     "accent": "#db2777",
     "budgetTiers": [
       {
@@ -279,7 +279,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -310,7 +310,7 @@
     "icon": "💞",
     "tagline": "Begin your forever, beautifully.",
     "description": "Elegant engagement ceremonies with ring-stage decor and premium dining.",
-    "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/floral_decor.jpg",
     "accent": "#7c3aed",
     "budgetTiers": [
       {
@@ -355,7 +355,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -386,7 +386,7 @@
     "icon": "🥂",
     "tagline": "Honour the years together.",
     "description": "Romantic anniversary dinners and parties with candlelight decor.",
-    "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/royal_decor.jpg",
     "accent": "#b45309",
     "budgetTiers": [
       {
@@ -431,7 +431,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -462,7 +462,7 @@
     "icon": "🏡",
     "tagline": "Bless the new beginning.",
     "description": "Griha pravesh and housewarming ceremonies with puja arrangement and catering.",
-    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/community_hall.jpg",
     "accent": "#059669",
     "budgetTiers": [
       {
@@ -490,9 +490,9 @@
       "customThemeCharge": 7000
     },
     "serviceMultipliers": {
-      "catering": 1.0,
-      "venue": 1.0,
-      "decoration": 1.0,
+      "catering": 1,
+      "venue": 1,
+      "decoration": 1,
       "photography": 0.9,
       "entertainment": 0.8
     },
@@ -507,7 +507,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -538,7 +538,7 @@
     "icon": "🎤",
     "tagline": "Turn the volume up.",
     "description": "Stage, sound, lighting and crowd management for concerts and college fests.",
-    "image": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/concert_dj.jpg",
     "accent": "#dc2626",
     "budgetTiers": [
       {
@@ -583,7 +583,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
@@ -614,7 +614,7 @@
     "icon": "✨",
     "tagline": "Planning something different? Tell us.",
     "description": "Not in the list? Choose this and describe your own event - our organiser will plan it for you.",
-    "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    "image": "/images/garden_lawn.jpg",
     "accent": "#0ea5e9",
     "custom": true,
     "budgetTiers": [
@@ -660,7 +660,7 @@
     "guestBands": [
       {
         "max": 50,
-        "mult": 1.0,
+        "mult": 1,
         "label": "Up to 50 guests"
       },
       {
